@@ -19,7 +19,7 @@
   function post(a, body) {
     return fetch(API + '?a=' + a, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' }).then(function (r) { return r.json(); });
   }
-  function level(h, days) { return h >= 50 ? 'Climax stage 頂極階段' : h >= 10 ? 'Secondary 次生' : days > 0 ? 'Pioneer 先鋒' : '—'; }
+  function level(h, days) { return h >= 50 ? 'Climax stage 極相期' : h >= 10 ? 'Secondary 次生' : days > 0 ? 'Pioneer 先驅' : '—'; }
   function hoursOf(d) { var a = d.start.split(':'), b = d.end.split(':'); return Math.round(((+b[0] * 60 + +b[1]) - (+a[0] * 60 + +a[1])) / 15) / 4; }
   function fmt(d) { var p = d.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
   function person(id) { return S.people.find(function (p) { return p.id === id; }) || {}; }

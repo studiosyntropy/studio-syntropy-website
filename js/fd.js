@@ -33,10 +33,10 @@
     dup: '您已申請過這一天。', refLine: function (r) { return '您的申請編號：' + r + '。確認信將寄到您的信箱，內含您個人紀錄的連結，也可在那裡取消申請。'; },
     ics: '加入我的行事曆', st: { confirmed: '已確認', waitlist: '候補中', review: '審核中', declined: '這次未獲選', cancelled: '已取消' },
     notfound: '找不到符合此電子郵件與編號的申請。', confirmCancel: '確定要取消這項申請嗎？', cancelled: '您的申請已取消。', unchanged: '這項申請已無法再更改。', stLine: '申請狀態：',
-    dir: '地圖與路線', recH: '您的田間日紀錄', hello: function (n) { return n + ' 您好。'; }, level: '階段', levels: { pioneer: '先鋒', secondary: '次生', climax: '頂極階段', '': '參加第一天後開始' },
+    dir: '地圖與路線', recH: '您的田間日紀錄', hello: function (n) { return n + ' 您好。'; }, level: '階段', levels: { pioneer: '先驅', secondary: '次生', climax: '極相期', '': '參加第一天後開始' },
     hours: '已確認時數', daysDone: '已參加天數', upcoming: '即將參加', past: '過去的日子', noUpcoming: '目前沒有即將參加的日子。請在下方選擇日期。',
     h: function (x) { return x + ' 小時'; }, attended: '已參加', noShow: '未出席', cancelBtn: '取消這一天',
-    recNote: '每一天結束後，經工作室確認即會加入時數。階段依循生態演替：參加第一天後為「先鋒」，滿 10 小時為「次生」，滿 50 小時為「頂極階段」。',
+    recNote: '每一天結束後，經工作室確認即會加入時數。階段依循生態演替：參加第一天後為「先驅」，滿 10 小時為「次生」，滿 50 小時為「極相期」。',
     recPrivate: '此頁面僅供您本人使用。如需查詢、更正或刪除您的資料，請來信 ' + MAIL + '。', recBad: '此連結無效。請在下方申請新的連結。', recLoading: '正在載入您的紀錄……',
     linkSent: '若此電子郵件在我們的紀錄中，我們已寄出連結。請一併查看垃圾郵件匣。', linkInvalid: '請輸入有效的電子郵件地址。'
   } : {
