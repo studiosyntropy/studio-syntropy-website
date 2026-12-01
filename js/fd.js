@@ -14,7 +14,7 @@
     place: '地點', org: '主辦單位', time: '時間', apply: '申請這一天', close: '關閉申請表',
     formH: '申請：', req: '必填', opt: '選填',
     name: '您的姓名', email: '電子郵件', emailHint: '我們會用它與您聯絡這一天的事宜。', phone: '電話', line: 'LINE ID', lang: '偏好語言',
-    exp: '經驗（可複選）', expList: { planting: '種植', pruning: '修剪', chopdrop: '砍下覆蓋', nursery: '育苗', mulching: '鋪設覆蓋物', none: '尚無經驗' },
+    exp: '經驗（可複選）', expList: { planting: '種植', pruning: '修剪', chopdrop: '修剪覆蓋', nursery: '育苗', mulching: '鋪設覆蓋物', none: '尚無經驗' },
     expNote: '關於您經驗的其他說明', avail: '這一天可參加的時間', availList: { full: '全天', am: '僅上午', pm: '僅下午' },
     rtw: '在台灣工作的資格', rtwHint: '有薪工作須具備在台灣工作的資格。', rtwList: { citizen: '台灣國民', permit: '具開放工作許可或可工作之居留身分（例如永久居留、依親）', student: '持有工作許可的學生', none: '沒有在台灣的工作許可' },
     fit: '這一天的工作內容如上所述。您的身體狀況是否適合？', fitList: { yes: '是，我適合這些工作', limit: '我有一些限制，請與我聯絡' },
