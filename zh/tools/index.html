@@ -97,8 +97,12 @@ html[lang="zh-Hant"] .eyebrow{letter-spacing:.16em}
 /* header */
 .site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:2.5rem;min-height:6rem;max-width:92rem}
-.brand{display:block;flex:0 0 auto;border-radius:4px}
-.brand img{height:5.25rem;width:auto;margin-block:-.5rem}
+.brand{display:flex;align-items:center;gap:14px;flex:0 0 auto;border-radius:4px;color:var(--ink);text-decoration:none}
+.brand img{height:58px;width:auto}
+/* signature (design system 2.0.3): the v8 mark with the name set in type; sized in px so the header keeps its layout with A+ and A++ */
+.sig{display:grid;gap:3px;line-height:1.05;white-space:nowrap}
+.sig-zh{font-family:var(--font-zh);font-size:22px;font-weight:500;letter-spacing:.16em}
+.sig-en{font-family:var(--font);font-size:17px;font-weight:500;letter-spacing:.01em}
 .logo-dark{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo-light{display:none}:root:not([data-theme="light"]) .logo-dark{display:block}}
 :root[data-theme="dark"] .logo-light{display:none}
@@ -119,8 +123,14 @@ html[lang="zh-Hant"] .eyebrow{letter-spacing:.16em}
   .nav ul{flex-direction:column}
   .nav a{width:100%;font-size:var(--step-1)}
 }
+/* with A+ or A++ the menu folds into the Menu button sooner, so the header never scrolls sideways */
+@media (max-width:1379px){html.ts-1 .menu-btn{display:inline-flex;align-items:center}html.ts-1 .nav{position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:.5rem var(--gutter-r) 1rem var(--gutter)}html.ts-1 .nav[data-open="false"]{display:none}html.ts-1 .nav ul{flex-direction:column}html.ts-1 .nav a{width:100%;font-size:var(--step-1)}}
+@media (max-width:1549px){html.ts-2 .menu-btn{display:inline-flex;align-items:center}html.ts-2 .nav{position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:.5rem var(--gutter-r) 1rem var(--gutter)}html.ts-2 .nav[data-open="false"]{display:none}html.ts-2 .nav ul{flex-direction:column}html.ts-2 .nav a{width:100%;font-size:var(--step-1)}}
 @media (max-width:640px){
-  .brand img{height:4.25rem}
+  .brand{gap:10px}
+  .brand img{height:46px}
+  .sig-zh{font-size:18px}
+  .sig-en{font-size:15px}
   .site-head .wrap{min-height:5rem;flex-wrap:wrap;padding-block:.25rem}
   .tools .seg-size{display:none}
   .nav .seg-size-m{display:inline-flex;margin-top:.75rem}
@@ -131,12 +141,12 @@ html[lang="zh-Hant"] .eyebrow{letter-spacing:.16em}
 
 @media (max-width:440px){
   .site-head .wrap{gap:.5rem}
-  .brand img{height:3.75rem;margin-block:0}
   .head-right,.tools{gap:.4rem}
   .seg button{min-width:40px;padding:0 .5rem}
   .menu-btn{padding:0 .8rem}
 }
-@media (max-width:360px){.brand img{height:3.1rem}}
+@media (max-width:374px){.brand{gap:7px}.brand img{height:36px}.sig-zh{font-size:16px;letter-spacing:.1em}}
+@media (max-width:359px){.brand img{height:32px}.sig-zh{font-size:15px}.sig-en{font-size:13px}}
 
 /* hero */
 .hero{padding-top:clamp(2.5rem,6vw,4.5rem)}
@@ -329,7 +339,11 @@ details.data summary{cursor:pointer;min-height:44px;display:inline-flex;align-it
 .foot a:hover,.foot-toggle:hover{text-decoration-color:var(--sunlight)}
 .foot-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:2rem 3rem;padding-bottom:2rem}
 .foot-brand{display:grid;gap:1rem;align-content:start}
-.foot-brand img{height:5.25rem;width:auto;justify-self:start;margin-left:-.4rem}
+.foot-sig{display:flex;align-items:center;gap:14px;color:var(--band-ink)}
+.foot-sig img{height:58px;width:auto}
+@media (max-width:640px){.foot-sig{gap:10px}.foot-sig img{height:46px}}
+@media (max-width:374px){.foot-sig{gap:7px}.foot-sig img{height:36px}}
+@media (max-width:359px){.foot-sig img{height:32px}}
 .foot-brand p{max-width:24em}
 .foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem}
 .foot-col h3{font-size:var(--step-0);color:var(--band-ink);margin-bottom:.25rem}
@@ -343,9 +357,6 @@ details.data summary{cursor:pointer;min-height:44px;display:inline-flex;align-it
 @media (max-width:860px){.foot-main{grid-template-columns:1fr}}
 @media (max-width:379px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.foot-cols{gap:1.25rem 1rem}}
-@media (max-width:640px){.foot-brand img{height:4.25rem}}
-@media (max-width:440px){.foot-brand img{height:3.75rem;margin-left:-.3rem}}
-@media (max-width:360px){.foot-brand img{height:3.1rem}}
 
 /* ===== editorial layer (v9) ===== */
 h2{font-size:clamp(2.1rem,1.5rem + 2.6vw,3.6rem);letter-spacing:-.02em;line-height:1.1}
@@ -627,8 +638,9 @@ document.addEventListener('click',function(e){
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../../zh/index.html" aria-label="Studio Syntropy 趨合工作室, home">
-      <img class="logo-light" src="../../img/v8-horizontal-color.svg" alt="" width="641" height="288">
-      <img class="logo-dark" src="../../img/v8-horizontal-reversed.svg" alt="" width="641" height="288">
+      <img class="logo-light" src="../../img/v8-mark-color.svg" alt="" width="216" height="216">
+      <img class="logo-dark" src="../../img/v8-mark-reversed.svg" alt="" width="216" height="216">
+      <span class="sig"><span class="sig-zh keep" lang="zh-Hant">趨合工作室</span><span class="sig-en keep" lang="en">Studio Syntropy</span></span>
     </a>
     <div class="head-right">
       <nav class="nav" id="site-nav" aria-label="Main" data-open="false">
@@ -698,7 +710,7 @@ document.addEventListener('click',function(e){
     <h2 id="foot-title" class="sr-only">Studio Syntropy 趨合工作室</h2>
     <div class="foot-main">
       <div class="foot-brand">
-        <img src="../../img/v8-horizontal-reversed.svg" alt="趨合工作室 studio syntropy" width="641" height="288" loading="lazy">
+        <div class="foot-sig"><img src="../../img/v8-mark-reversed.svg" alt="" width="216" height="216" loading="lazy"><span class="sig"><span class="sig-zh keep" lang="zh-Hant">趨合工作室</span><span class="sig-en keep" lang="en">Studio Syntropy</span></span></div>
         <p><span lang="zh-Hant">台灣及海外的趨合農業設計、課程與顧問服務。</span></p>
       </div>
       <nav class="foot-cols" aria-label="Footer 頁尾導覽">

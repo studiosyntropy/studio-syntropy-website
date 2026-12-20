@@ -277,5 +277,17 @@
   "source": "Google Drive, Shadow's shared folder social FB › 02_Post materials › HDares OC › 1796316714508.jpg (saved from LINE on 4 Dec 2026)",
   "taken": "between 24 Nov and 3 Dec 2026",
   "edit": "Cropped to 4:3 landscape"
+ },
+ "img/v8-mark-color.svg": {
+  "original": null,
+  "source": "Mark of logo version 8 'Print' (23 Oct 2026), paths taken unchanged from img/v8-horizontal-color.svg; matches STUDIO_Logo-v8-Mark-Color-2048px_2026-10-23.png on Drive",
+  "taken": null,
+  "edit": "Text paths removed, viewBox cropped to the mark; for the signature in the header (light pages)"
+ },
+ "img/v8-mark-reversed.svg": {
+  "original": null,
+  "source": "Mark of logo version 8 'Print' (23 Oct 2026), paths taken unchanged from img/v8-horizontal-reversed.svg; matches STUDIO_Logo-v8-Mark-Color-2048px_2026-10-23.png on Drive",
+  "taken": null,
+  "edit": "Text paths removed, viewBox cropped to the mark; for the signature in the header (dark mode and footer)"
  }
 }

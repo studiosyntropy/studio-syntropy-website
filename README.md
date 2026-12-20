@@ -80,7 +80,9 @@ The folder `_held` keeps the research data, the strata × succession table and t
 
 ## Logo
 
-`img/v8-horizontal-color.svg` (light pages), `img/v8-horizontal-reversed.svg` (dark mode and footer), `favicon.ico`, `img/v8-favicon.png` and `img/v8-app-icon.png`: logo version 8 "Print", 23 October 2026. Replace them only with files from the same logo set, keeping these names.
+Header and footer carry the signature of design system 2.0.3 (since 20 December 2026): the logo mark with 趨合工作室 and Studio Syntropy set in type, so the name stays readable at every size. `img/v8-mark-color.svg` (light pages) and `img/v8-mark-reversed.svg` (dark mode and footer) are the mark of logo version 8 "Print", 23 October 2026, taken unchanged from the v8 horizontal files. The signature is sized in px, so the header keeps its layout with A+ and A++; with larger text the menu folds into the Menu button sooner.
+
+`img/v8-horizontal-color.svg` and `img/v8-horizontal-reversed.svg` (the drawn full logo, no longer on the pages), `favicon.ico`, `img/v8-favicon.png` and `img/v8-app-icon.png` belong to the same set. Replace them only with files from the same logo set, keeping these names.
 
 ## Before launch
 
