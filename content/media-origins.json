@@ -259,5 +259,23 @@
   "taken": "2026-11-12",
   "credit": "Map data © OpenStreetMap contributors",
   "edit": "Saturation reduced; route, markers A/B, food forest star, labels (EN/ZH), north arrow and 50 m scale added"
+ },
+ "img/hda-oc-alleys.jpg": {
+  "original": null,
+  "source": "Google Drive, Shadow's shared folder social FB › 02_Post materials › HDares OC › 1796316713578.jpg (panorama saved from LINE on 4 Dec 2026)",
+  "taken": "between 24 Nov and 3 Dec 2026",
+  "edit": "Cropped to 16:9 (lower part of the panorama), 1138 px"
+ },
+ "img/hda-oc-first-day.jpg": {
+  "original": null,
+  "source": "Google Drive folder 'HDares Organic Center' › 20261117_093613.jpg (Tobias's phone)",
+  "taken": "2026-11-17",
+  "edit": "Cropped to 4:3, resized to 1600 px"
+ },
+ "img/hda-oc-cassava.jpg": {
+  "original": null,
+  "source": "Google Drive, Shadow's shared folder social FB › 02_Post materials › HDares OC › 1796316714508.jpg (saved from LINE on 4 Dec 2026)",
+  "taken": "between 24 Nov and 3 Dec 2026",
+  "edit": "Cropped to 4:3 landscape"
  }
 }

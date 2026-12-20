@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-12 22:55",
+ "updated": "2026-12-20 14:58",
  "videos": 0,
  "items": [
   {
@@ -806,7 +806,7 @@
    "description": "",
    "width": 1080,
    "height": 1920,
-   "size_kb": 125,
+   "size_kb": 103,
    "taken": null,
    "original": null,
    "copy": null,
@@ -827,7 +827,7 @@
    "description": "",
    "width": 1080,
    "height": 1920,
-   "size_kb": 112,
+   "size_kb": 100,
    "taken": null,
    "original": null,
    "copy": null,
@@ -1157,6 +1157,96 @@
      "page_date": null,
      "alt": "Ji'an demonstration plot at setup: rows of young seedlings between paths of wood chips, a log edge with young trees on the right and people working in the background",
      "caption": "Indigenous Crop Department plot, Ji'an: setup in April 2026, and the same lines in August 2026."
+    }
+   ]
+  },
+  {
+   "id": "img__hda-oc-alleys_jpg",
+   "file": "hda-oc-alleys.jpg",
+   "web_path": "img/hda-oc-alleys.jpg",
+   "kind": "Photo",
+   "status": "In use",
+   "description": "The trial field at sunset: green manure fills the alleys between mulched tree lines with young banana plants, a row of trees and mountains behind",
+   "width": 1138,
+   "height": 640,
+   "size_kb": 155,
+   "taken": "between 24 Nov and 3 Dec 2026",
+   "original": null,
+   "copy": null,
+   "embedded_in": null,
+   "source": "Google Drive, Shadow's shared folder social FB › 02_Post materials › HDares OC › 1796316713578.jpg (panorama saved from LINE on 4 Dec 2026)",
+   "edit": "Cropped to 16:9 (lower part of the panorama), 1138 px",
+   "credit": null,
+   "note": null,
+   "added_to_site": "2026-12-20",
+   "uses": [
+    {
+     "page": "Home (English and Chinese)",
+     "url": "https://studio-syntropy.com/",
+     "section": "Projects",
+     "page_date": null,
+     "alt": "The trial field at sunset: green manure fills the alleys between mulched tree lines with young banana plants, a row of trees and mountains behind",
+     "caption": "Less than two weeks after planting: green manure fills the alleys between the mulched tree lines."
+    }
+   ]
+  },
+  {
+   "id": "img__hda-oc-cassava_jpg",
+   "file": "hda-oc-cassava.jpg",
+   "web_path": "img/hda-oc-cassava.jpg",
+   "kind": "Photo",
+   "status": "In use",
+   "description": "Cassava cuttings putting out their first palmate leaves through a mulch of dry leaves and wood chips",
+   "width": 1108,
+   "height": 831,
+   "size_kb": 242,
+   "taken": "between 24 Nov and 3 Dec 2026",
+   "original": null,
+   "copy": null,
+   "embedded_in": null,
+   "source": "Google Drive, Shadow's shared folder social FB › 02_Post materials › HDares OC › 1796316714508.jpg (saved from LINE on 4 Dec 2026)",
+   "edit": "Cropped to 4:3 landscape",
+   "credit": null,
+   "note": null,
+   "added_to_site": "2026-12-20",
+   "uses": [
+    {
+     "page": "Home (English and Chinese)",
+     "url": "https://studio-syntropy.com/",
+     "section": "Projects",
+     "page_date": null,
+     "alt": "Cassava cuttings putting out their first palmate leaves through a mulch of dry leaves and wood chips",
+     "caption": "The first planting day, 17 November 2026, and cassava cuttings sprouting through the leaf mulch."
+    }
+   ]
+  },
+  {
+   "id": "img__hda-oc-first-day_jpg",
+   "file": "hda-oc-first-day.jpg",
+   "web_path": "img/hda-oc-first-day.jpg",
+   "kind": "Photo",
+   "status": "In use",
+   "description": "The bare, stony field on the first planting day: string lines mark the tree lines, two people plant the first young tree, potted trees and logs lie in the foreground, forest and mountains under white clouds behind",
+   "width": 1600,
+   "height": 1200,
+   "size_kb": 457,
+   "taken": "2026-11-17",
+   "original": null,
+   "copy": null,
+   "embedded_in": null,
+   "source": "Google Drive folder 'HDares Organic Center' › 20261117_093613.jpg (Tobias's phone)",
+   "edit": "Cropped to 4:3, resized to 1600 px",
+   "credit": null,
+   "note": null,
+   "added_to_site": "2026-12-20",
+   "uses": [
+    {
+     "page": "Home (English and Chinese)",
+     "url": "https://studio-syntropy.com/",
+     "section": "Projects",
+     "page_date": null,
+     "alt": "The bare, stony field on the first planting day: string lines mark the tree lines, two people plant the first young tree, potted trees and logs lie in the foreground, forest and mountains under white clouds behind",
+     "caption": "The first planting day, 17 November 2026, and cassava cuttings sprouting through the leaf mulch."
     }
    ]
   },
@@ -1688,9 +1778,9 @@
    "kind": "Logo",
    "status": "In use",
    "description": "",
-   "width": 32,
-   "height": 32,
-   "size_kb": 7,
+   "width": 192,
+   "height": 192,
+   "size_kb": 23,
    "taken": "2026-10-23",
    "original": null,
    "copy": null,

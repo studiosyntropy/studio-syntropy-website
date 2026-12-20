@@ -29,7 +29,9 @@ If the new photo shows something else (another place, another date), ask Claude 
 | `bio-bee.jpg` / `bio-moth.jpg` | Story step 5 | 3 : 4 (portrait) |
 | `dqm-before.jpg` / `dqm-after.jpg` | Ching Mei's Food Forest, slider | 4 : 3, same view |
 | `hda-ba-before.jpg` / `hda-ba-after.jpg` | HDARES, slider | 16 : 9, same view |
-| `s-hdares-jian-1.jpg` / `s-hdares-jian-2.jpg` | HDARES, two small photos | 4 : 3 |
+| `hda-jian-setup.jpg` / `hda-jian-perilla.jpg` | HDARES Ji'an, two small photos | 4 : 3 |
+| `hda-oc-alleys.jpg` | HDARES Organic Center, large photo | 16 : 9 |
+| `hda-oc-first-day.jpg` / `hda-oc-cassava.jpg` | HDARES Organic Center, two small photos (not the same view, so no slider) | 4 : 3 |
 | `kira-aerial.jpg` | Malaysia, large photo | 4 : 3 |
 | `kira-treeline.jpg` | Malaysia, small photo left | 4 : 3 |
 | `kira-design.jpg` | Malaysia, tree line drawing | 4 : 3 (shown whole) |
