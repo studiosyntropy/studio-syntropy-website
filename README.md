@@ -27,7 +27,7 @@ If the new photo shows something else (another place, another date), ask Claude 
 | `hero-gengfutian-2026-04.jpg` | Story step 3 | very wide, 4.3 : 1 |
 | `gft-ba-before.jpg` / `gft-ba-after.jpg` | Story step 4, before/after slider | 16 : 9, same view |
 | `bio-bee.jpg` / `bio-moth.jpg` | Story step 5 | 3 : 4 (portrait) |
-| `dqm-before.jpg` / `dqm-after.jpg` | Ching Mei's Food Forest, slider | 4 : 3, same view |
+| `dqm-before.jpg` / `dqm-after.jpg` | Ching Mei's Food Forest, slider (held back since 21 Dec 2026, see `_held`) | 4 : 3, same view |
 | `hda-ba-before.jpg` / `hda-ba-after.jpg` | HDARES, slider | 16 : 9, same view |
 | `hda-jian-setup.jpg` / `hda-jian-perilla.jpg` | HDARES Ji'an, two small photos | 4 : 3 |
 | `hda-oc-alleys.jpg` | HDARES Organic Center, large photo | 16 : 9 |
@@ -76,7 +76,7 @@ Public page: https://studio-syntropy.com/field-days (and `/zh/field-days`). The 
 
 ## Held-back research content
 
-The folder `_held` keeps the research data, the strata × succession table and the figures removed on 26 October 2026, until the researchers and institutions agree and the studies are published. It is not part of the published site. Ask Claude to restore a block.
+The folder `_held` keeps the research data, the strata × succession table and the figures removed on 26 October 2026, until the researchers and institutions agree and the studies are published. It also keeps the Ching Mei's Food Forest project card, removed on 21 December 2026. It is not part of the published site. Ask Claude to restore a block.
 
 ## Logo
 
