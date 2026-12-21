@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 17:34",
+ "updated": "2026-12-21 17:46",
  "videos": 0,
  "items": [
   {
@@ -798,6 +798,36 @@
    ]
   },
   {
+   "id": "img__bw-nests_jpg",
+   "file": "bw-nests.jpg",
+   "web_path": "img/bw-nests.jpg",
+   "kind": "Photo",
+   "status": "In use",
+   "description": "People building a round nest bed of logs, branches and cut grass on a meadow",
+   "width": 960,
+   "height": 720,
+   "size_kb": 267,
+   "taken": "2025-03",
+   "original": "Sent by Tobias in the Claude chat on 21 Dec 2026 (20250316_160900.jpg)",
+   "copy": null,
+   "embedded_in": null,
+   "source": null,
+   "edit": "cropped to 4:3 around the nest, 960 x 720",
+   "credit": null,
+   "note": null,
+   "added_to_site": null,
+   "uses": [
+    {
+     "page": "Home (English and Chinese)",
+     "url": "https://studio-syntropy.com/",
+     "section": "Projects",
+     "page_date": null,
+     "alt": "People building a round nest bed of logs, branches and cut grass on a meadow",
+     "caption": ""
+    }
+   ]
+  },
+  {
    "id": "img__card-en_png",
    "file": "card-en.png",
    "web_path": "img/card-en.png",
@@ -844,8 +874,8 @@
    "file": "dqm-after.jpg",
    "web_path": "img/dqm-after.jpg",
    "kind": "Photo",
-   "status": "Held back",
-   "description": "",
+   "status": "In use",
+   "description": "Dense young food forest with banana and fruit trees below the mountains, December 2024",
    "width": 1280,
    "height": 960,
    "size_kb": 374,
@@ -858,7 +888,16 @@
    "credit": null,
    "note": null,
    "added_to_site": "2026-12-20",
-   "uses": []
+   "uses": [
+    {
+     "page": "Home (English and Chinese)",
+     "url": "https://studio-syntropy.com/",
+     "section": "Projects",
+     "page_date": null,
+     "alt": "Dense young food forest with banana and fruit trees below the mountains, December 2024",
+     "caption": ""
+    }
+   ]
   },
   {
    "id": "img__dqm-before_jpg",
@@ -880,6 +919,36 @@
    "note": "Probable match (cropped)",
    "added_to_site": "2026-12-20",
    "uses": []
+  },
+  {
+   "id": "img__farach-garden_jpg",
+   "file": "farach-garden.jpg",
+   "web_path": "img/farach-garden.jpg",
+   "kind": "Photo",
+   "status": "In use",
+   "description": "Garden of a private residence with bromeliads, palms and flowering shrubs",
+   "width": 960,
+   "height": 720,
+   "size_kb": 242,
+   "taken": null,
+   "original": "Documents/08_Library/PLANT/Plant-Photos/PLANT_Monica-Farach-After_2026-07-03.jpg",
+   "copy": null,
+   "embedded_in": null,
+   "source": null,
+   "edit": "cropped to 4:3, 960 x 720",
+   "credit": null,
+   "note": "Date taken unknown; project 2018",
+   "added_to_site": null,
+   "uses": [
+    {
+     "page": "Home (English and Chinese)",
+     "url": "https://studio-syntropy.com/",
+     "section": "Projects",
+     "page_date": null,
+     "alt": "Garden of a private residence with bromeliads, palms and flowering shrubs",
+     "caption": ""
+    }
+   ]
   },
   {
    "id": "img__gengfutian-directions_png",
@@ -2081,6 +2150,36 @@
      "section": "Footer (logo)",
      "page_date": "2026-10-07",
      "alt": "",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "id": "img__wenlin-garden_jpg",
+   "file": "wenlin-garden.jpg",
+   "web_path": "img/wenlin-garden.jpg",
+   "kind": "Photo",
+   "status": "In use",
+   "description": "WENLIN_ALT",
+   "width": 960,
+   "height": 720,
+   "size_kb": 11,
+   "taken": null,
+   "original": null,
+   "copy": null,
+   "embedded_in": null,
+   "source": null,
+   "edit": null,
+   "credit": null,
+   "note": null,
+   "added_to_site": null,
+   "uses": [
+    {
+     "page": "Home (English and Chinese)",
+     "url": "https://studio-syntropy.com/",
+     "section": "Projects",
+     "page_date": null,
+     "alt": "WENLIN_ALT",
      "caption": ""
     }
    ]

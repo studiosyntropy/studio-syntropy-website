@@ -35,6 +35,7 @@ If the new photo shows something else (another place, another date), ask Claude 
 | `kira-aerial.jpg` | Malaysia, large photo | 4 : 3 |
 | `kira-treeline.jpg` | Malaysia, small photo left | 4 : 3 |
 | `kira-design.jpg` | Malaysia, tree line drawing | 4 : 3 (shown whole) |
+| `wenlin-garden.jpg`, `bw-nests.jpg`, `dqm-after.jpg`, `farach-garden.jpg` | More projects, small photo tiles (Wenlin Village, Bliss and Wisdom Senior High School, Ching Mei's Food Forest, Farach Residence) | 4 : 3 |
 | `s-bio-mushroom.jpg`, `s-bio-grasshopper.jpg`, `s-bio-pollinators.jpg` | Research, "Life above ground" | 16 : 9 |
 | `teach-course.jpg`, `teach-students.jpg`, `ngm-group.jpg`, `teach-guidebook.jpg` | Teaching | 4 : 3 |
 | `tobias-field.jpg` | About, portrait | 4 : 3 |

@@ -209,10 +209,17 @@ html[lang="zh-Hant"] .hero h1{line-height:1.35}
 .pair img.plan{object-fit:contain;background:#fff}
 .pano{margin:1rem 0 0}.pano img{width:100%;aspect-ratio:1950/450;object-fit:cover;min-height:120px}
 .lead{margin:0 0 1rem}.lead img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem 2rem;margin-top:clamp(3.5rem,7vw,5rem);padding-top:2rem;border-top:1px solid var(--line)}
-@media (max-width:860px){.more{grid-template-columns:1fr}}
-.more > div{display:grid;gap:.35rem;align-content:start;min-width:0}
-.more span{font-size:var(--step--1);color:var(--ink-soft)}
+.mp{margin-top:clamp(3.5rem,7vw,5rem);padding-top:2rem;border-top:1px solid var(--line)}
+.mp-title{font-size:var(--step-0);margin:0 0 1.25rem}
+.mp-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem 1.5rem}
+@media (max-width:900px){.mp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1rem}}
+.mp-tile{display:grid;gap:.4rem;align-content:start;min-width:0}
+.mp-tile img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--paper-2);margin-bottom:.35rem}
+.mp-tile h4{font-size:var(--step-0);line-height:1.3;margin:0}
+.mp-meta,.mp-with{font-size:var(--step--1);color:var(--ink-soft);margin:0}
+.mp-role{font-size:var(--step--1);margin:0}
+.mp-role b{color:var(--ink-soft);margin-right:.4em}
+.mp .tag{font-size:.8125rem;padding:.05rem .55rem}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -909,19 +916,39 @@ document.addEventListener('click',function(e){
       </article>
     </div>
 
-    <div class="more">
-      <div>
-        <h3 class="small" style="font-size:var(--step-0)"><span lang="en">Wenlin Village, Taipei</span></h3>
-        <span><span lang="en">A small park turned into a community garden designed with syntropic agroforestry principles, with native flowers, herbs and trees, within strict height rules. With village chief Michelle Lee. 2025 – present.</span></span>
-      </div>
-      <div>
-        <h3 class="small" style="font-size:var(--step-0)"><span lang="en">Bliss &amp; Wisdom Ecological Park, Yunlin</span></h3>
-        <span><span lang="en">Multi-strata nest systems designed with syntropic agroforestry principles, for education, soil health and biodiversity.</span></span>
-      </div>
-      <div>
-        <h3 class="small" style="font-size:var(--step-0)"><span lang="en">Farach Residence, Costa Rica</span></h3>
-        <span><span lang="en">Private residence landscape with Farach Arquitectos, 2018.</span></span>
-      </div>
+    <div class="mp">
+      <h3 class="mp-title" id="mp-title"><span lang="en">More projects</span></h3>
+      <ul class="mp-tiles">
+      <li class="mp-tile">
+        <img src="img/wenlin-garden.jpg" alt="WENLIN_ALT" loading="lazy" width="960" height="720">
+        <h4><span lang="en">Wenlin Village</span></h4>
+        <p class="mp-meta"><span lang="en">Beitou, Taipei · 2025 – present</span></p>
+        <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Design, course, implementation</span></p>
+        <p class="mp-with"><span lang="en">With village chief Michelle Lee</span></p>
+      </li>
+      <li class="mp-tile">
+        <img src="img/bw-nests.jpg" alt="People building a round nest bed of logs, branches and cut grass on a meadow" loading="lazy" width="960" height="720">
+        <h4><span lang="en">Bliss and Wisdom Senior High School</span></h4>
+        <p class="mp-meta"><span lang="en">Yunlin · 2025</span></p>
+        <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Teaching, implementation</span></p>
+        <p class="mp-with"><span lang="en">With Chris of Earthbound Forest</span></p>
+      </li>
+      <li class="mp-tile">
+        <img src="img/dqm-after.jpg" alt="Dense young food forest with banana and fruit trees below the mountains, December 2024" loading="lazy" width="960" height="720">
+        <h4><span lang="en">Ching Mei's Food Forest</span></h4>
+        <p class="mp-meta"><span lang="en">Jiawan (Truku) Community, Xiulin · 2024</span></p>
+        <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Participatory setup in a two-day course</span></p>
+        <p class="mp-with"><span lang="en">With the Tzu Chi University USR Center and Chris of Earthbound Forest</span></p>
+      </li>
+      <li class="mp-tile">
+        <img src="img/farach-garden.jpg" alt="Garden of a private residence with bromeliads, palms and flowering shrubs" loading="lazy" width="960" height="720">
+        <span class="tag"><span lang="en">Landscape design</span></span>
+        <h4><span lang="en">Farach Residence</span></h4>
+        <p class="mp-meta"><span lang="en">Costa Rica · 2018</span></p>
+        <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Design, implementation</span></p>
+        <p class="mp-with"><span lang="en">With Farach Arquitectos</span></p>
+      </li>
+      </ul>
     </div>
   </div>
 </section>
