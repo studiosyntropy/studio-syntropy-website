@@ -169,6 +169,9 @@ html[lang="zh-Hant"] .hero h1{line-height:1.35}
 .proj:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
 .proj:nth-child(even) .proj-media{order:2}
 @media (max-width:900px){.proj,.proj:nth-child(even){grid-template-columns:1fr}.proj:nth-child(even) .proj-media{order:0}}
+/* phones and tablets: three short lines mark where the next project begins, spaced by the golden section (21 Dec 2026) */
+@media (max-width:900px){.projects{gap:5rem}.proj + .proj{position:relative}.proj + .proj::before{content:"";position:absolute;top:calc(-1.91rem - 3px);left:50%;width:1.25rem;height:3px;margin-left:-.625rem;border-radius:2px;background:var(--moss);box-shadow:-2.02rem 0 0 var(--moss),2.02rem 0 0 var(--moss)}}
+@media (max-width:900px) and (forced-colors:active){.proj + .proj::before{forced-color-adjust:none;background:CanvasText;box-shadow:-2.02rem 0 0 CanvasText,2.02rem 0 0 CanvasText}}
 .proj-text{display:grid;gap:1rem;align-content:start;min-width:0}
 .proj-text h3{font-size:var(--step-2)}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.1rem;font-size:var(--step--1);margin:0;padding-top:.9rem;border-top:1px solid var(--line)}
