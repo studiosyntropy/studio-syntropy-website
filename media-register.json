@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 18:45",
+ "updated": "2026-12-21 18:55",
  "videos": 0,
  "items": [
   {
@@ -2160,16 +2160,16 @@
    "web_path": "img/wenlin-garden.jpg",
    "kind": "Photo",
    "status": "In use",
-   "description": "Community garden of Wenlin Village, Beitou",
+   "description": "Community garden in Wenlin Village: dense herbs, shrubs and young trees around a lawn with a bamboo deer, raised bamboo beds behind",
    "width": 960,
    "height": 720,
-   "size_kb": 11,
-   "taken": null,
-   "original": null,
+   "size_kb": 228,
+   "taken": "2026-07",
+   "original": "Google Drive folder Mingde_Wenlin Li, IMG_6950.JPG (photo by Shadow Chen)",
    "copy": null,
    "embedded_in": null,
    "source": null,
-   "edit": null,
+   "edit": "cropped to 4:3 around the garden, 960 x 720",
    "credit": null,
    "note": null,
    "added_to_site": "2026-12-21",
@@ -2179,7 +2179,7 @@
      "url": "https://studio-syntropy.com/",
      "section": "Projects",
      "page_date": null,
-     "alt": "Community garden of Wenlin Village, Beitou",
+     "alt": "Community garden in Wenlin Village: dense herbs, shrubs and young trees around a lawn with a bamboo deer, raised bamboo beds behind",
      "caption": ""
     }
    ]
