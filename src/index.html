@@ -165,12 +165,17 @@ html[lang="zh-Hant"] .hero h1{line-height:1.35}
 
 /* projects */
 .projects{display:grid;gap:clamp(4rem,9vw,6.5rem)}
-.proj{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
-.proj:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
-.proj:nth-child(even) .proj-media{order:2}
-@media (max-width:900px){.proj,.proj:nth-child(even){grid-template-columns:1fr}.proj:nth-child(even) .proj-media{order:0}}
-.proj-text{display:grid;gap:1rem;align-content:start;min-width:0}
-.proj-text h3{font-size:var(--step-2)}
+/* each project: number and title (.proj-head), photos (.proj-media), text (.proj-text); on wide screens the head and text share one column beside the photos */
+.proj{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"media head" "media text";gap:1rem clamp(1.5rem,4vw,3.5rem);align-items:start}
+.proj:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);grid-template-areas:"head media" "text media"}
+.proj-media{grid-area:media}.proj-head{grid-area:head}.proj-text{grid-area:text}
+/* phones and tablets: each project opens with its number and title, then the photos, then the text (21 Dec 2026) */
+@media (max-width:900px){.proj,.proj:nth-child(even){grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"head" "media" "text";row-gap:clamp(1.5rem,4vw,3.5rem)}}
+/* phones and tablets: three short lines mark where the next project begins, spaced by the golden section (21 Dec 2026) */
+@media (max-width:900px){.projects{gap:5rem}.proj + .proj{position:relative}.proj + .proj::before{content:"";position:absolute;top:calc(-1.91rem - 3px);left:50%;width:1.25rem;height:3px;margin-left:-.625rem;border-radius:2px;background:var(--moss);box-shadow:-2.02rem 0 0 var(--moss),2.02rem 0 0 var(--moss)}}
+@media (max-width:900px) and (forced-colors:active){.proj + .proj::before{forced-color-adjust:none;background:CanvasText;box-shadow:-2.02rem 0 0 CanvasText,2.02rem 0 0 CanvasText}}
+.proj-head,.proj-text{display:grid;gap:1rem;align-content:start;min-width:0}
+.proj-head h3{font-size:var(--step-2)}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.1rem;font-size:var(--step--1);margin:0;padding-top:.9rem;border-top:1px solid var(--line)}
 .facts dt{color:var(--ink-soft)}
 .facts dd{margin:0;font-variant-numeric:tabular-nums}
@@ -465,7 +470,7 @@ html[lang="zh-Hant"] .step-text h3{line-height:1.3;letter-spacing:.02em}
 /* projects: oversized numbers */
 .projects{counter-reset:pj}
 .proj{counter-increment:pj}
-.proj-text::before{content:counter(pj,decimal-leading-zero);content:counter(pj,decimal-leading-zero) / "";font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,1.8rem + 2.8vw,4.4rem);line-height:.9;color:var(--moss);letter-spacing:-.04em}
+.proj-head::before{content:counter(pj,decimal-leading-zero);content:counter(pj,decimal-leading-zero) / "";font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,1.8rem + 2.8vw,4.4rem);line-height:.9;color:var(--moss);letter-spacing:-.04em}
 .proj h3{font-size:var(--step-2);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 /* research tabs */
 .tablist{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:clamp(1.5rem,3vw,2.5rem);border-bottom:1px solid rgba(245,241,230,.25)}
@@ -826,6 +831,10 @@ document.addEventListener('click',function(e){
 
     <div class="projects">
       <article class="proj" aria-labelledby="p-hda">
+        <div class="proj-head">
+          <span class="tag"><span lang="en">Public research &amp; extension</span><span lang="zh-Hant">公部門研究與推廣</span></span>
+          <h3 id="p-hda"><span lang="en">Hualien District Agricultural Research &amp; Extension Station</span><span lang="zh-Hant">農業部花蓮區農業改良場</span></h3>
+        </div>
         <div class="proj-media">
           <figure class="ba lead" style="--ar:16/9">
             <img class="before" src="img/hda-ba-before.jpg" alt="Before: an open lawn with string lines marking the future tree lines, a pile of wood chips on the right and a palm in the foreground" loading="lazy" width="1280" height="720">
@@ -842,8 +851,6 @@ document.addEventListener('click',function(e){
           <p class="media-cap" style="margin-top:-.25rem"><span lang="en">Indigenous Crop Department plot, Ji'an: setup in April 2026, and the same lines in August 2026.</span><span lang="zh-Hant">吉安原住民作物示範區：2026 年 4 月建置，以及同一批植栽行於 2026 年 8 月的樣貌。</span></p>
         </div>
         <div class="proj-text">
-          <span class="tag"><span lang="en">Public research &amp; extension</span><span lang="zh-Hant">公部門研究與推廣</span></span>
-          <h3 id="p-hda"><span lang="en">Hualien District Agricultural Research &amp; Extension Station</span><span lang="zh-Hant">農業部花蓮區農業改良場</span></h3>
           <p><span lang="en">With the Indigenous Crop Department in Ji'an, a 2,000 m² government demonstration plot was planted during a five-day course in spring 2026: five tree lines with indigenous annual crops in the alleys, followed by monthly consultancy.</span><span lang="zh-Hant">與花蓮農改場吉安的原住民作物部門合作，於 2026 年春季的五日實作課程中種下 2,000 平方公尺的公部門示範區：五條樹列，行間種植原住民一年生作物，之後每月提供管理諮詢。</span></p>
           <dl class="facts">
             <dt><span lang="en">Place</span><span lang="zh-Hant">地點</span></dt><dd><span lang="en">Ji'an, Hualien</span><span lang="zh-Hant">花蓮 吉安</span></dd>
@@ -855,6 +862,10 @@ document.addEventListener('click',function(e){
       </article>
 
       <article class="proj" aria-labelledby="p-hda-oc">
+        <div class="proj-head">
+          <span class="tag"><span lang="en">Organic field trial</span><span lang="zh-Hant">有機田間試驗</span></span>
+          <h3 id="p-hda-oc"><span lang="en">Organic Center, Hualien District Agricultural Research &amp; Extension Station</span><span lang="zh-Hant" class="zh-h1">農業部花蓮區農業改良場<wbr>有機中心</span></h3>
+        </div>
         <div class="proj-media">
           <figure class="lead"><img src="img/hda-oc-alleys.jpg" alt="The trial field at sunset: green manure fills the alleys between mulched tree lines with young banana plants, a row of trees and mountains behind" loading="lazy" width="1138" height="640"><figcaption class="media-cap"><span lang="en">Less than two weeks after planting: green manure fills the alleys between the mulched tree lines.</span><span lang="zh-Hant">種植後不到兩週：綠肥已長滿覆蓋樹列之間的行間。</span></figcaption></figure>
           <div class="pair">
@@ -864,8 +875,6 @@ document.addEventListener('click',function(e){
           <p class="media-cap"><span lang="en">The first planting day, 17 November 2026, and cassava cuttings sprouting through the leaf mulch.</span><span lang="zh-Hant">2026 年 11 月 17 日第一天種植，以及從落葉覆蓋中萌芽的樹薯插枝。</span></p>
         </div>
         <div class="proj-text">
-          <span class="tag"><span lang="en">Organic field trial</span><span lang="zh-Hant">有機田間試驗</span></span>
-          <h3 id="p-hda-oc"><span lang="en">Organic Center, Hualien District Agricultural Research &amp; Extension Station</span><span lang="zh-Hant" class="zh-h1">農業部花蓮區農業改良場<wbr>有機中心</span></h3>
           <p><span lang="en">At the station's Organic Center in Shoufeng, a 4,000&nbsp;m² field trial keeps annual crops as the main harvest: the alleys between the tree lines are sized for the station's tractor, seeder and mower, and one zone without trees serves as the control. In five days in November 2026, together with the Organic Center team, we planted 264 trees and bananas, laid 440&nbsp;m of logs and sowed about 120&nbsp;kg of green manure seed. Soya follows in spring 2027.</span><span lang="zh-Hant">在花蓮農改場位於壽豐的有機中心，4,000 平方公尺的田間試驗仍以一年生作物為主要收成：樹列間的行間寬度依場內曳引機、播種機與割草機規劃，並保留一區不種樹作為對照。2026 年 11 月，我們與有機中心團隊在五天內種下 264 株喬木與香蕉、鋪設 440 公尺原木，並播下約 120 公斤綠肥種子。大豆將於 2027 年春季播種。</span></p>
           <dl class="facts">
             <dt><span lang="en">Place</span><span lang="zh-Hant">地點</span></dt><dd><span lang="en">Shoufeng, Hualien</span><span lang="zh-Hant">花蓮 壽豐</span></dd>
@@ -878,6 +887,10 @@ document.addEventListener('click',function(e){
       </article>
 
       <article class="proj" aria-labelledby="p-my">
+        <div class="proj-head">
+          <span class="tag"><span lang="en">International</span><span lang="zh-Hant">國際</span></span>
+          <h3 id="p-my"><span lang="en">Malaysia: Noble Gateway and Kira Organic Farm</span><span lang="zh-Hant">馬來西亞：Noble Gateway 與 Kira 有機農場</span></h3>
+        </div>
         <div class="proj-media">
           <figure class="lead"><img src="img/ngm-before-after.jpg" alt="Noble Gateway, labelled before and after: a tilled bed in a grass field, then banana, cassava and young trees growing on a bed edged with logs" loading="lazy" width="1600" height="901"></figure>
           <div class="pair">
@@ -887,8 +900,6 @@ document.addEventListener('click',function(e){
           <p class="media-cap"><span lang="en">Noble Gateway, Hulu Langat: before and after, and the food forest today. Right: a new tree line at Kira Organic Farm, 2026.</span><span lang="zh-Hant">Noble Gateway（烏魯冷岳）：前後對照與如今的食物森林。右：Kira 有機農場剛種植的樹列，2026 年。</span></p>
         </div>
         <div class="proj-text">
-          <span class="tag"><span lang="en">International</span><span lang="zh-Hant">國際</span></span>
-          <h3 id="p-my"><span lang="en">Malaysia: Noble Gateway and Kira Organic Farm</span><span lang="zh-Hant">馬來西亞：Noble Gateway 與 Kira 有機農場</span></h3>
           <p><span lang="en">At Noble Gateway in Hulu Langat, a demonstration plot for syntropic agroforestry was established in 2025, together with a three-day intensive design course adapted to tropical ecosystems. In 2026 the work continued with tree line designs for Kira Organic Farm.</span><span lang="zh-Hant">2025 年於烏魯冷岳的 Noble Gateway 建立趨合農業示範區，並開設依熱帶生態系統調整的三日密集設計課程。2026 年延續合作，為 Kira 有機農場設計樹列。</span></p>
           <dl class="facts">
             <dt><span lang="en">Place</span><span lang="zh-Hant">地點</span></dt><dd><span lang="en">Selangor, Malaysia</span><span lang="zh-Hant">馬來西亞 雪蘭莪</span></dd>

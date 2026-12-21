@@ -49,6 +49,7 @@ Rules: every photo appears only once on the home page; before/after pairs are al
 - `content/blog/` holds the blog posts, one file each (title, date, description, cover photo, then the text).
 - `build/build.py` turns these into the published pages: `index.html` (English), `zh/index.html` (Chinese), the Research and Courses & talks pages (`research/`, `teaching/`, each also under `zh/`), `blog/index.html` and one page per post under `blog/`, plus `sitemap.xml` and `robots.txt`.
 - In `src/index.html`, sections wrapped in `<!--PAGE:name--> … <!--/PAGE-->` become their own page instead of appearing on the home page.
+- Projects (`#projects`): each card has `.proj-head` (number, tag, title), `.proj-media` (photos) and `.proj-text` (text and facts). Wide screens show the photos beside the head and text; on phones and tablets (900 px wide and less) a card reads head → photos → text, and three short lines separate the cards (21 Dec 2026).
 - New blog post: put the Word or Google Doc in "02_Post materials" and ask Claude to publish it.
 - Visitor statistics: Vercel Web Analytics (cookieless, Vercel Pro plan), loaded by a small script at the end of the `<style>` block in `src/index.html`. The same script counts PDF downloads and clicks on links to other sites as custom events ("PDF download", "Outbound link"). The footer Privacy panel describes this; update it if the statistics change.
 
