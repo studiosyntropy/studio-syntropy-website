@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 17:46",
+ "updated": "2026-12-21 18:45",
  "videos": 0,
  "items": [
   {
@@ -815,7 +815,7 @@
    "edit": "cropped to 4:3 around the nest, 960 x 720",
    "credit": null,
    "note": null,
-   "added_to_site": null,
+   "added_to_site": "2026-12-21",
    "uses": [
     {
      "page": "Home (English and Chinese)",
@@ -938,7 +938,7 @@
    "edit": "cropped to 4:3, 960 x 720",
    "credit": null,
    "note": "Date taken unknown; project 2018",
-   "added_to_site": null,
+   "added_to_site": "2026-12-21",
    "uses": [
     {
      "page": "Home (English and Chinese)",
@@ -2160,7 +2160,7 @@
    "web_path": "img/wenlin-garden.jpg",
    "kind": "Photo",
    "status": "In use",
-   "description": "WENLIN_ALT",
+   "description": "Community garden of Wenlin Village, Beitou",
    "width": 960,
    "height": 720,
    "size_kb": 11,
@@ -2172,14 +2172,14 @@
    "edit": null,
    "credit": null,
    "note": null,
-   "added_to_site": null,
+   "added_to_site": "2026-12-21",
    "uses": [
     {
      "page": "Home (English and Chinese)",
      "url": "https://studio-syntropy.com/",
      "section": "Projects",
      "page_date": null,
-     "alt": "WENLIN_ALT",
+     "alt": "Community garden of Wenlin Village, Beitou",
      "caption": ""
     }
    ]

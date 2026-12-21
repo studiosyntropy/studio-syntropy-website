@@ -210,16 +210,18 @@ html[lang="zh-Hant"] .hero h1{line-height:1.35}
 .pano{margin:1rem 0 0}.pano img{width:100%;aspect-ratio:1950/450;object-fit:cover;min-height:120px}
 .lead{margin:0 0 1rem}.lead img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .mp{margin-top:clamp(3.5rem,7vw,5rem);padding-top:2rem;border-top:1px solid var(--line)}
-.mp-title{font-size:var(--step-0);margin:0 0 1.25rem}
-.mp-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem 1.5rem}
-@media (max-width:900px){.mp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1rem}}
-.mp-tile{display:grid;gap:.4rem;align-content:start;min-width:0}
-.mp-tile img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--paper-2);margin-bottom:.35rem}
-.mp-tile h4{font-size:var(--step-0);line-height:1.3;margin:0}
+.mp-title{font-size:var(--step-0);margin:0 0 1rem}
+.mp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem}
+@media (max-width:860px){.mp-list{grid-template-columns:1fr}}
+.mp-item{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.1rem;padding:1rem 0;border-top:1px solid var(--line);align-items:start}
+@media (max-width:560px){.mp-item{grid-template-columns:5.5rem minmax(0,1fr);gap:.85rem}}
+.mp-item img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--paper-2)}
+.mp-text{display:grid;gap:.25rem;align-content:start;min-width:0}
+.mp-item h4{font-size:var(--step-0);line-height:1.3;margin:0}
 .mp-meta,.mp-with{font-size:var(--step--1);color:var(--ink-soft);margin:0}
 .mp-role{font-size:var(--step--1);margin:0}
 .mp-role b{color:var(--ink-soft);margin-right:.4em}
-.mp .tag{font-size:.8125rem;padding:.05rem .55rem}
+.mp .tag{justify-self:start;font-size:.8125rem;padding:.05rem .55rem}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -883,11 +885,12 @@ document.addEventListener('click',function(e){
         <div class="proj-text">
           <span class="tag"><span lang="en">Organic field trial</span></span>
           <h3 id="p-hda-oc"><span lang="en">Organic Center, Hualien District Agricultural Research &amp; Extension Station</span></h3>
-          <p><span lang="en">At the station's Organic Center in Shoufeng, a 4,200&nbsp;m² field trial keeps annual crops as the main harvest: the alleys between the tree lines are sized for the station's tractor, seeder and mower, and one zone without trees serves as the control. In five days in November 2026, together with the Organic Center team, we planted 264 trees and bananas, laid 440&nbsp;m of logs and sowed about 120&nbsp;kg of green manure seed. Soya follows in spring 2027.</span></p>
+          <p><span lang="en">At the station's Organic Center in Shoufeng, a 4,000&nbsp;m² field trial keeps annual crops as the main harvest: the alleys between the tree lines are sized for the station's tractor, seeder and mower, and one zone without trees serves as the control. In five days in November 2026, together with the Organic Center team, we planted 264 trees and bananas, laid 440&nbsp;m of logs and sowed about 120&nbsp;kg of green manure seed. Soya follows in spring 2027.</span></p>
           <dl class="facts">
             <dt><span lang="en">Place</span></dt><dd><span lang="en">Shoufeng, Hualien</span></dd>
-            <dt><span lang="en">Area</span></dt><dd>4,200 m²</dd>
+            <dt><span lang="en">Area</span></dt><dd>4,000 m²</dd>
             <dt><span lang="en">Period</span></dt><dd><span lang="en">2026 – present</span></dd>
+            <dt><span lang="en">Research supported by</span></dt><dd><span lang="en">Tzu Chi University USR Center</span></dd>
             <dt><span lang="en">Role</span></dt><dd><span lang="en">Design, implementation, teaching</span></dd>
           </dl>
         </div>
@@ -918,35 +921,43 @@ document.addEventListener('click',function(e){
 
     <div class="mp">
       <h3 class="mp-title" id="mp-title"><span lang="en">More projects</span></h3>
-      <ul class="mp-tiles">
-      <li class="mp-tile">
-        <img src="img/wenlin-garden.jpg" alt="WENLIN_ALT" loading="lazy" width="960" height="720">
-        <h4><span lang="en">Wenlin Village</span></h4>
-        <p class="mp-meta"><span lang="en">Beitou, Taipei · 2025 – present</span></p>
-        <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Design, course, implementation</span></p>
-        <p class="mp-with"><span lang="en">With village chief Michelle Lee</span></p>
+      <ul class="mp-list">
+      <li class="mp-item">
+        <img src="img/wenlin-garden.jpg" alt="Community garden of Wenlin Village, Beitou" loading="lazy" width="960" height="720">
+        <div class="mp-text">
+          <h4><span lang="en">Wenlin Village</span></h4>
+          <p class="mp-meta"><span lang="en">Beitou, Taipei · 2025 – present</span></p>
+          <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Design, course, implementation</span></p>
+          <p class="mp-with"><span lang="en">With village chief Michelle Lee</span></p>
+        </div>
       </li>
-      <li class="mp-tile">
+      <li class="mp-item">
         <img src="img/bw-nests.jpg" alt="People building a round nest bed of logs, branches and cut grass on a meadow" loading="lazy" width="960" height="720">
-        <h4><span lang="en">Bliss and Wisdom Senior High School</span></h4>
-        <p class="mp-meta"><span lang="en">Yunlin · 2025</span></p>
-        <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Teaching, implementation</span></p>
-        <p class="mp-with"><span lang="en">With Chris of Earthbound Forest</span></p>
+        <div class="mp-text">
+          <h4><span lang="en">Bliss and Wisdom Senior High School</span></h4>
+          <p class="mp-meta"><span lang="en">Yunlin · 2025</span></p>
+          <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Teaching, implementation</span></p>
+          <p class="mp-with"><span lang="en">With Chris of Earthbound Forest</span></p>
+        </div>
       </li>
-      <li class="mp-tile">
+      <li class="mp-item">
         <img src="img/dqm-after.jpg" alt="Dense young food forest with banana and fruit trees below the mountains, December 2024" loading="lazy" width="960" height="720">
-        <h4><span lang="en">Ching Mei's Food Forest</span></h4>
-        <p class="mp-meta"><span lang="en">Jiawan (Truku) Community, Xiulin · 2024</span></p>
-        <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Participatory setup in a two-day course</span></p>
-        <p class="mp-with"><span lang="en">With the Tzu Chi University USR Center and Chris of Earthbound Forest</span></p>
+        <div class="mp-text">
+          <h4><span lang="en">Ching Mei's Food Forest</span></h4>
+          <p class="mp-meta"><span lang="en">Jiawan (Truku) Community, Xiulin · 2024</span></p>
+          <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Participatory setup in a two-day course</span></p>
+          <p class="mp-with"><span lang="en">With the Tzu Chi University USR Center and Chris of Earthbound Forest</span></p>
+        </div>
       </li>
-      <li class="mp-tile">
+      <li class="mp-item">
         <img src="img/farach-garden.jpg" alt="Garden of a private residence with bromeliads, palms and flowering shrubs" loading="lazy" width="960" height="720">
-        <span class="tag"><span lang="en">Landscape design</span></span>
-        <h4><span lang="en">Farach Residence</span></h4>
-        <p class="mp-meta"><span lang="en">Costa Rica · 2018</span></p>
-        <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Design, implementation</span></p>
-        <p class="mp-with"><span lang="en">With Farach Arquitectos</span></p>
+        <div class="mp-text">
+          <span class="tag"><span lang="en">Landscape design</span></span>
+          <h4><span lang="en">Farach Residence</span></h4>
+          <p class="mp-meta"><span lang="en">Costa Rica · 2018</span></p>
+          <p class="mp-role"><b><span lang="en">Role</span></b><span lang="en">Design, implementation</span></p>
+          <p class="mp-with"><span lang="en">With Farach Arquitectos</span></p>
+        </div>
       </li>
       </ul>
     </div>
