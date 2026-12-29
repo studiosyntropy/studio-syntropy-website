@@ -463,7 +463,7 @@ h2{font-weight:800;letter-spacing:-.03em}
 /* full-bleed hero */
 .hero-full{position:relative;isolation:isolate;min-height:calc(100svh - 6rem);display:grid;align-items:end;padding:0;color:#F5F1E6;background:#0D140F;overflow:hidden}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
-.hero-full::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(10,18,12,.95) 0%,rgba(10,18,12,.86) 45%,rgba(10,18,12,.6) 68%,rgba(10,18,12,.15) 90%,rgba(10,18,12,.05) 100%)}
+.hero-full::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0A120C 0%,rgba(10,18,12,.922) 14%,rgba(10,18,12,.86) 45%,rgba(10,18,12,.6) 68%,rgba(10,18,12,.15) 90%,rgba(10,18,12,.05) 100%)}
 .hero-over{text-shadow:0 1px 12px rgba(10,18,12,.6)}.hero-full .btn{text-shadow:none}
 .hero-over{display:grid;gap:1.25rem 3rem;padding-top:clamp(8rem,30vh,16rem);padding-bottom:clamp(1.5rem,4vw,2.5rem);width:100%}
 .hero-full .eyebrow{color:#F3DDB0}
@@ -474,8 +474,19 @@ h2{font-weight:800;letter-spacing:-.03em}
 .hero-full :focus-visible{outline-color:#8EC5FF}
 .hero-cap{font-size:.875rem;color:#D9D3C2;border-top:1px solid rgba(245,241,230,.25);padding-top:.75rem;margin-top:.5rem}
 @media (min-width:980px){.hero-over{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}.hero-over .eyebrow,.hero-cap{grid-column:1/-1}}
-@media (max-width:640px){.hero-full{min-height:88svh}.hero-full::after{background:linear-gradient(to top,rgba(10,18,12,.95) 0%,rgba(10,18,12,.88) 55%,rgba(10,18,12,.4) 80%,rgba(10,18,12,.1) 100%)}}
+@media (max-width:640px){.hero-full{min-height:88svh}.hero-full::after{background:linear-gradient(to top,#0A120C 0%,rgba(10,18,12,.93) 14%,rgba(10,18,12,.88) 55%,rgba(10,18,12,.4) 80%,rgba(10,18,12,.1) 100%)}}
 @media (forced-colors:active){.hero-full::after{background:Canvas}.hero-bg{display:none}}
+/* method: the introduction under the first screen; the dark of the photo runs on (29 Dec 2026) */
+.method{position:relative;margin-top:-1px;background:linear-gradient(#0A120C,#101C13);color:#EDE7D6;--ink:#EDE7D6;--ink-soft:#EDE7D6;--moss:#F3DDB0;--focus:#8EC5FF}
+.method + .section{border-top:0}
+.method .wrap{padding-block:clamp(2.75rem,6vw,4.75rem) clamp(4rem,8vw,6.5rem)}
+.method-text{display:grid;gap:1.15rem;max-width:45.7rem}
+.method-text p{max-width:42rem}
+.method-text h2,.method-text .lede,.method-close{color:#F5F1E6}
+.method-text .lede{font-size:var(--step-2);line-height:1.4;text-wrap:balance}
+.method-close{font-size:var(--step-1);line-height:1.5;text-wrap:balance}
+html[lang="zh-Hant"] .method-text .lede,html[lang="zh-Hant"] .method-close{line-height:1.65}
+.method .btn{margin-top:.6rem;background:transparent;color:#F5F1E6;border-color:#F5F1E6}
 /* bands */
 .band + .section,.section + .band,.band .section,.sunband,.sunband + .section,.blog{border-top:0!important}
 .story.band{--ink:#F5F1E6;--ink-soft:#C9D1C0;--moss:#E3B45A;--line:rgba(245,241,230,.22);--paper:var(--band)}
@@ -713,11 +724,24 @@ document.addEventListener('click',function(e){
       
     </h1>
     <div class="hero-side">
-      <p class="lede"><span lang="en">Studio Syntropy integrates natural ecosystem processes into farms and designed landscapes. We plan with succession, strata and soil life, so that land builds its own fertility over time.</span></p>
+      <p class="lede"><span lang="en">Studio Syntropy integrates natural ecosystem processes into farms and designed landscapes. We plan with time, light and soil life, so that land builds its own fertility.</span></p>
       <p class="hero-links"><a class="btn" href="#services"><span lang="en">Our services</span></a> <a class="btn ghost" href="field-days/index.html"><span lang="en">Join a field day</span></a> <a class="btn ghost" href="#contact"><span lang="en">Contact</span></a></p>
       <p class="hero-latest"><b>Latest</b> <a href="blog/validating-syntropic-agroforestry/index.html" lang="en" class="keep">Validating Syntropic Agroforestry: A Closer Look at Soil and Plant Health <span aria-hidden="true">→</span></a></p>
     </div>
     <p class="hero-cap"><span lang="en">Photo: chili peppers planted along a tree line, Gengfutian Farm, Hualien, October 2026.</span></p>
+  </div>
+</section>
+
+<!-- METHOD: introduction for readers new to syntropic agroforestry (29 Dec 2026) -->
+<section class="method" id="method" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="method-text">
+      <h2 id="method-title"><span lang="en">What is syntropic agroforestry?</span></h2>
+      <p class="lede"><span lang="en">A way of growing food and restoring land, modelled on how a forest grows.</span></p>
+      <p><span lang="en">Trees, food crops and soil-building plants share the same ground, each placed where it gets the light it needs. In a forest, a falling tree opens the canopy. Here, that task is ours: pruning lets in light and air, sets off new growth and feeds the life in the soil.</span></p>
+      <p class="method-close"><span lang="en">We take part in nature again, as caretakers of the land that feeds us.</span></p>
+      <p class="method-link"><a class="btn ghost" href="#story"><span lang="en">See one farm over two years</span></a></p>
+    </div>
   </div>
 </section>
 
