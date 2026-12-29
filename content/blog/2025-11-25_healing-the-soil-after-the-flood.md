@@ -1,6 +1,7 @@
 ---
 title: Healing the Soil After the Flood: Tracking Ecosystem Succession in Guangfu
 date: 2025-11-25
+updated: 2026-12-29
 slug: healing-the-soil-after-the-flood
 description: How organic inputs helped soil bacteria recover after the 2025 Guangfu flood in Hualien: soil DNA results from flood-affected and reference sites.
 cover: img/blog/blog-guf-4.jpg
@@ -19,7 +20,7 @@ Since then, Prof. Chen Jun-Yao (陳俊堯) of Tzu Chi University has analysed ho
 
 ## The Baseline: What Healthy Soil Looks Like
 
-Our main reference is GFT (Gengfutian, 耕福田), sampled on 27 November 2025. The 2,000 m² site was a nine-year-old soursop orchard on very rocky soil. Thirteen months before sampling, half of it (1,000 m²) was converted into a diverse syntropic agroforestry system.
+Our main reference is GFT (Gengfutian, 耕福田), sampled on 27 November 2025. The 2,000 m² site was a soursop orchard, about ten years old, on very rocky soil. Thirteen months before sampling, half of it (1,000 m²) was converted into a diverse syntropic agroforestry system.
 
 ![Tree lines with banana and fruit trees beside a lawn at Gengfutian, university buildings behind|GFT, Gengfutian: the main reference site.](img/blog/blog-guf-2.jpg)
 

@@ -344,9 +344,15 @@ details.data summary{cursor:pointer;min-height:44px;display:inline-flex;align-it
 .cv-row span:first-child{color:var(--ink-soft);font-variant-numeric:tabular-nums}
 
 /* contact & footer */
-.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem;margin-top:2.25rem}
-@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
-.contact-item{display:grid;gap:.4rem;padding-top:1rem;border-top:1px solid rgba(245,241,230,.3);min-width:0}
+/* contact: email first, with phone, LINE and place beside it; column widths by the golden section (29 Dec 2026) */
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1.618fr)) repeat(2,minmax(0,1fr));gap:1.5rem 2rem;margin-top:2.25rem}
+@media (max-width:1100px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.contact-grid{grid-template-columns:1fr}}
+.contact-act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.35rem}
+.go{display:inline-flex;align-items:center;font-size:.95rem;font-weight:700;min-height:44px;padding:0 1rem;border-radius:999px;border:1.5px solid rgba(245,241,230,.6);color:var(--band-ink);text-decoration:none}
+.go:hover{border-color:var(--sunlight);text-decoration:underline}
+.go.main{background:#F5F1E6;color:#1D3A26;border-color:#F5F1E6}
+.contact-item{display:grid;gap:.4rem;align-content:start;padding-top:1rem;border-top:1px solid rgba(245,241,230,.3);min-width:0}
 .contact-item .val{font-size:var(--step-1);overflow-wrap:anywhere;user-select:all}
 .copy{justify-self:start;font:inherit;font-size:.95rem;font-weight:700;background:transparent;color:var(--band-ink);border:1.5px solid rgba(245,241,230,.6);border-radius:999px;min-height:44px;padding:0 1rem;cursor:pointer}
 .copy:hover{border-color:var(--sunlight)}
@@ -540,7 +546,7 @@ html[lang="zh-Hant"] .step-text h3{line-height:1.3;letter-spacing:.02em}
 .crumbs{font-size:var(--step--1);margin-bottom:1.5rem}
 .crumbs a{min-height:44px;display:inline-flex;align-items:center}
 .post-page h1{font-family:var(--display);font-size:clamp(1.85rem,1.35rem + 2vw,2.7rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:.4rem 0 1.5rem}
-.post-page time{color:var(--ink-soft);font-size:var(--step--1)}
+.post-page time,.post-date{color:var(--ink-soft);font-size:var(--step--1)}
 .post-page .cover{width:100%;border-radius:4px;margin-bottom:2rem;max-height:30rem;object-fit:cover}
 .post-body{display:grid;gap:1.1rem}
 .post-body h2{font-size:var(--step-2);margin-top:1.25rem;letter-spacing:-.02em}
@@ -694,7 +700,7 @@ document.addEventListener('click',function(e){
   </div>
 </header>
 
-<main id="main"
+<main id="main" tabindex="-1">
 <div class="page-top">
 <!-- RESEARCH -->
 <div class="band" id="research">
@@ -704,7 +710,7 @@ document.addEventListener('click',function(e){
         <p class="eyebrow"><span lang="zh-Hant">研究</span></p>
         <div>
           <h1 id="research-title"><span lang="zh-Hant">每個場域也是田間試驗</span></h1>
-          <p class="muted"><span lang="zh-Hant">我們與大學及研究機構合作，在所設計的場域中量測土壤、收成與生物多樣性。研究正式發表並經合作夥伴同意後，結果將公布於此。</span></p>
+          <p class="muted"><span lang="zh-Hant">我們與大學及研究機構合作，在所設計的場域中量測土壤、收成與生物多樣性。經合作夥伴同意後，結果將公布於此。與世界蔬菜中心合作的辣椒試驗，初步數據已刊於<a href="../../blog/validating-syntropic-agroforestry/index.html">部落格文章</a>（英文）。</span></p>
         </div>
       </div>
       <div class="tabs" data-tabs>
@@ -735,9 +741,9 @@ document.addEventListener('click',function(e){
             <h3 aria-level="2"><span lang="zh-Hant">地面上的生命</span></h3>
             <p class="muted small" style="max-width:40em"><span lang="zh-Hant">隨著生物量增加，真菌、昆蟲、授粉者與鳥類回到耕福田。</span></p>
             <div class="bio">
-          <figure><img src="../../img/s-bio-mushroom.jpg" alt="Wild mushrooms growing on a decaying log in the mulch" loading="lazy" width="1600" height="900"><figcaption class="media-cap"><span lang="zh-Hant">木質覆蓋物上的真菌</span></figcaption></figure>
-          <figure><img src="../../img/s-bio-grasshopper.jpg" alt="A large green grasshopper resting on a leaf" loading="lazy" width="1600" height="900"><figcaption class="media-cap"><span lang="zh-Hant">樹冠層中的蚱蜢</span></figcaption></figure>
-          <figure><img src="../../img/s-bio-pollinators.jpg" alt="Three photos: a wasp under a leaf, a bird on a treetop, and a bee on a banana flower" loading="lazy" width="1600" height="900"><figcaption class="media-cap"><span lang="zh-Hant">授粉者與鳥類</span></figcaption></figure>
+          <figure><img src="../../img/s-bio-mushroom.jpg" alt="覆蓋層中腐朽原木上長出的野生菇類" loading="lazy" width="1600" height="900"><figcaption class="media-cap"><span lang="zh-Hant">木質覆蓋物上的真菌</span></figcaption></figure>
+          <figure><img src="../../img/s-bio-grasshopper.jpg" alt="一隻大型綠色蚱蜢停在葉片上" loading="lazy" width="1600" height="900"><figcaption class="media-cap"><span lang="zh-Hant">樹冠層中的蚱蜢</span></figcaption></figure>
+          <figure><img src="../../img/s-bio-pollinators.jpg" alt="三張照片：葉片下的胡蜂、樹梢上的鳥，以及香蕉花上的蜜蜂" loading="lazy" width="1600" height="900"><figcaption class="media-cap"><span lang="zh-Hant">授粉者與鳥類</span></figcaption></figure>
         </div>
           </div>
         </div>
@@ -749,7 +755,7 @@ document.addEventListener('click',function(e){
           <span class="muted"><span lang="zh-Hant">以慈濟大學 USR 團隊成員身分獲獎，負責食物森林相關工作。</span></span>
         </div>
         <ul class="press">
-          <li><a href="https://foodforest.network/validating-syntropic-agroforestry/?lang=en" target="_blank" rel="noopener"><span><span lang="zh-Hant">驗證趨合農業</span><span class="sr-only"> (opens in a new tab)</span></span><span>Food Forest Network</span></a></li>
+          <li><a href="../../blog/validating-syntropic-agroforestry/index.html"><span lang="zh-Hant">驗證趨合農業</span><span lang="zh-Hant">本站部落格</span></a></li>
           <li><a href="https://www.tcnews.com.tw/education/item/25755.html" target="_blank" rel="noopener" lang="zh-Hant" class="keep"><span>慈大USR與加灣文健站齊推動太魯閣族趨合農法</span><span>慈濟新聞</span></a></li>
           <li><a href="https://www.tcnews.com.tw/education/item/29682.html" target="_blank" rel="noopener" lang="zh-Hant" class="keep"><span>串聯產官學　慈大攜手推動花蓮永續農業新模式</span><span>慈濟新聞</span></a></li>
           <li><a href="https://www.tcnews.com.tw/education/item/29063.html" target="_blank" rel="noopener" lang="zh-Hant" class="keep"><span>慈大USR前山桃花源　獲2026遠見USR生態共好組績優獎</span><span>慈濟新聞</span></a></li>
@@ -820,6 +826,7 @@ document.addEventListener('click',function(e){
       <p><span lang="zh-Hant">本網站不使用廣告，也不使用 Cookie。</span></p>
       <p><span lang="zh-Hant">為了解哪些頁面受到閱讀，我們使用網站主機服務商提供的 Vercel Web Analytics 統計造訪情形。此服務記錄瀏覽的頁面、您來自的網站、您所在的國家，以及裝置與瀏覽器類型，並統計 PDF 檔案的下載次數與前往其他網站的連結點擊次數。此服務不設定 Cookie，也不儲存個人資料：訪客以匿名代碼計算，該代碼於 24 小時後刪除，我們只看到總數。這些統計資料由 Vercel Inc. 在台灣境外的伺服器處理。</span></p>
       <p><span lang="zh-Hant">您選擇的語言與字級僅儲存在您自己的瀏覽器中。若您來信，內容僅用於回覆您，不會提供給第三方。田間日的申請資料，依該頁面所載的說明處理。</span></p>
+      <p><span lang="zh-Hant">若您出現在照片中而不希望公開，請來信 info@studio-syntropy.com，我們會移除或更換照片，或將臉部模糊處理。</span></p>
     </section>
     <section class="foot-panel" id="credits" aria-label="Credits 致謝與圖片來源" hidden>
       <p><span lang="zh-Hant">方法：趨合農業，由恩斯特・葛奇（Ernst Götsch）創立（<a href="https://agendagotsch.com/en/" target="_blank" rel="noopener">agendagotsch.com<span class="sr-only">（在新分頁開啟）</span></a>）。</span></p>
@@ -831,9 +838,6 @@ document.addEventListener('click',function(e){
     </div>
   </footer>
 </div>
-ooter>
-</div>
-
 </main>
 
 <script>

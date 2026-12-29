@@ -344,9 +344,15 @@ details.data summary{cursor:pointer;min-height:44px;display:inline-flex;align-it
 .cv-row span:first-child{color:var(--ink-soft);font-variant-numeric:tabular-nums}
 
 /* contact & footer */
-.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem;margin-top:2.25rem}
-@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
-.contact-item{display:grid;gap:.4rem;padding-top:1rem;border-top:1px solid rgba(245,241,230,.3);min-width:0}
+/* contact: email first, with phone, LINE and place beside it; column widths by the golden section (29 Dec 2026) */
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1.618fr)) repeat(2,minmax(0,1fr));gap:1.5rem 2rem;margin-top:2.25rem}
+@media (max-width:1100px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.contact-grid{grid-template-columns:1fr}}
+.contact-act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.35rem}
+.go{display:inline-flex;align-items:center;font-size:.95rem;font-weight:700;min-height:44px;padding:0 1rem;border-radius:999px;border:1.5px solid rgba(245,241,230,.6);color:var(--band-ink);text-decoration:none}
+.go:hover{border-color:var(--sunlight);text-decoration:underline}
+.go.main{background:#F5F1E6;color:#1D3A26;border-color:#F5F1E6}
+.contact-item{display:grid;gap:.4rem;align-content:start;padding-top:1rem;border-top:1px solid rgba(245,241,230,.3);min-width:0}
 .contact-item .val{font-size:var(--step-1);overflow-wrap:anywhere;user-select:all}
 .copy{justify-self:start;font:inherit;font-size:.95rem;font-weight:700;background:transparent;color:var(--band-ink);border:1.5px solid rgba(245,241,230,.6);border-radius:999px;min-height:44px;padding:0 1rem;cursor:pointer}
 .copy:hover{border-color:var(--sunlight)}
@@ -540,7 +546,7 @@ html[lang="zh-Hant"] .step-text h3{line-height:1.3;letter-spacing:.02em}
 .crumbs{font-size:var(--step--1);margin-bottom:1.5rem}
 .crumbs a{min-height:44px;display:inline-flex;align-items:center}
 .post-page h1{font-family:var(--display);font-size:clamp(1.85rem,1.35rem + 2vw,2.7rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:.4rem 0 1.5rem}
-.post-page time{color:var(--ink-soft);font-size:var(--step--1)}
+.post-page time,.post-date{color:var(--ink-soft);font-size:var(--step--1)}
 .post-page .cover{width:100%;border-radius:4px;margin-bottom:2rem;max-height:30rem;object-fit:cover}
 .post-body{display:grid;gap:1.1rem}
 .post-body h2{font-size:var(--step-2);margin-top:1.25rem;letter-spacing:-.02em}
@@ -784,7 +790,7 @@ document.addEventListener('click',function(e){
         <div class="step-text">
           <p class="step-date"><span lang="en">November 2024</span></p>
           <h3><span lang="en">Gravel and an old orchard</span></h3>
-          <p><span lang="en">A ten-year-old soursop orchard on shallow, stony, calcareous ground, with almost no organic matter. The first log lines are laid out on bare gravel.</span></p>
+          <p><span lang="en">A soursop orchard, about ten years old, on shallow, stony, calcareous ground with almost no organic matter. The first log lines are laid out on bare gravel.</span></p>
         </div>
       </li>
       <li class="step" id="step-2">
@@ -860,10 +866,10 @@ document.addEventListener('click',function(e){
             <img class="before" src="img/hda-ba-before.jpg" alt="Before: an open lawn with string lines marking the future tree lines, a pile of wood chips on the right and a palm in the foreground" loading="lazy" width="1280" height="720">
             <img class="after" src="img/hda-ba-after.jpg" alt="After: the same area with flowering cosmos in the alley between tall tree lines with banana and castor" loading="lazy" width="1280" height="720">
             <span class="divider" aria-hidden="true"></span><span class="knob" aria-hidden="true">⇆</span>
-            <span class="lbl b" aria-hidden="true">2026.02</span><span class="lbl a" aria-hidden="true">2026.10</span>
+            <span class="lbl b" aria-hidden="true">2026.03</span><span class="lbl a" aria-hidden="true">2026.10</span>
             <input type="range" min="0" max="100" value="50" id="ba-hda" aria-label="Before and after comparison, HDARES demonstration plot 花蓮農改場示範區前後對照">
           </figure>
-          <p class="media-cap" style="margin:.4rem 0 .9rem"><span lang="en">HDARES demonstration plot, February and October 2026.</span></p>
+          <p class="media-cap" style="margin:.4rem 0 .9rem"><span lang="en">HDARES demonstration plot, March and October 2026.</span></p>
           <div class="pair" style="margin-bottom:.75rem">
             <figure><img src="img/hda-jian-setup.jpg" alt="Ji'an demonstration plot at setup: rows of young seedlings between paths of wood chips, a log edge with young trees on the right and people working in the background" loading="lazy" width="1280" height="721"></figure>
             <figure><img src="img/hda-jian-perilla.jpg" alt="Ji'an demonstration plot in August 2026: three people harvesting along a row of purple perilla beside a tree line with banana and pigeon pea" loading="lazy" width="1280" height="721"></figure>
@@ -875,7 +881,7 @@ document.addEventListener('click',function(e){
           <dl class="facts">
             <dt><span lang="en">Place</span></dt><dd><span lang="en">Ji'an, Hualien</span></dd>
             <dt><span lang="en">Area</span></dt><dd>2,000 m²</dd>
-            <dt><span lang="en">Period</span></dt><dd><span lang="en">2026 – present</span></dd>
+            <dt><span lang="en">Period</span></dt><dd><span lang="en">2026</span></dd>
             <dt><span lang="en">Role</span></dt><dd><span lang="en">Design, courses, consultancy</span></dd>
           </dl>
         </div>
@@ -997,8 +1003,10 @@ document.addEventListener('click',function(e){
       <div class="cv">
         <div class="cv-row"><span>2026</span><span><span lang="en">Plant Health Pyramid; Redox potential and pH (Regen Ag Academy)</span></span></div>
         <div class="cv-row"><span>2024, 2026</span><span><span lang="en">Syntropic agroforestry training with Namaste Messerschmidt (Brazil) and Scott Gallant</span></span></div>
-        <div class="cv-row"><span>2021</span><span><span lang="en">Soil Food Web School, Foundation and Lab Tech; Permaculture Design Course</span></span></div>
+        <div class="cv-row"><span>2021</span><span><span lang="en">Soil Food Web School, Foundation Courses with distinction, including microscopy; Permaculture Design Course</span></span></div>
         <div class="cv-row"><span>2021–2024</span><span><span lang="en">Soil health consultant, Auenhof Pabstthum, Germany</span></span></div>
+        <div class="cv-row"><span>2021–2022</span><span><span lang="en">Market gardening and soil assessments, Tinos Ecolodge, Greece</span></span></div>
+        <div class="cv-row"><span>2007–2019</span><span><span lang="en">Landscape design and gardening, Costa Rica and Germany</span></span></div>
         <div class="cv-row"><span><span lang="en">Languages</span></span><span><span lang="en">German, English, Mandarin (learning), Spanish (basic)</span></span></div>
       </div>
     </div>
@@ -1037,17 +1045,22 @@ document.addEventListener('click',function(e){
     <div class="wrap">
       <p class="eyebrow"><span lang="en">Contact</span></p>
       <h2 id="contact-title" style="margin-top:.9rem"><span lang="en">Tell us about your land.</span></h2>
-      <p class="muted" style="margin-top:1rem;max-width:36em"><span lang="en">Site visits, design projects, and courses for your group or institution.</span></p>
+      <p class="muted" style="margin-top:1rem;max-width:36em"><span lang="en">Site visits, design projects, and courses for your group or institution. A project usually starts with a site visit, followed by the design, planting together and regular guidance.</span></p>
       <div class="contact-grid">
         <div class="contact-item">
           <span class="muted"><span lang="en">Email</span></span>
           <span class="val">info@studio-syntropy.com</span>
-          <button class="copy" type="button" data-copy="info@studio-syntropy.com"><span lang="en">Copy email</span></button>
+          <p class="contact-act"><a class="go main" href="mailto:info@studio-syntropy.com"><span lang="en">Write an email</span></a> <button class="copy" type="button" data-copy="info@studio-syntropy.com"><span lang="en">Copy email</span></button></p>
         </div>
         <div class="contact-item">
           <span class="muted"><span lang="en">Phone</span></span>
           <span class="val">+886 909 572 694</span>
-          <button class="copy" type="button" data-copy="+886909572694"><span lang="en">Copy phone number</span></button>
+          <p class="contact-act"><a class="go" href="tel:+886909572694"><span lang="en">Call</span></a> <button class="copy" type="button" data-copy="+886909572694"><span lang="en">Copy phone number</span></button></p>
+        </div>
+        <div class="contact-item">
+          <span class="muted">LINE</span>
+          <span class="val">syntropictaiwan</span>
+          <p class="contact-act"><a class="go" href="https://line.me/ti/p/~syntropictaiwan" target="_blank" rel="noopener"><span lang="en">Open LINE</span><span class="sr-only"><span lang="en"> (opens in a new tab)</span></span></a></p>
         </div>
         <div class="contact-item">
           <span class="muted"><span lang="en">Based in</span></span>
@@ -1112,6 +1125,7 @@ document.addEventListener('click',function(e){
       <p><span lang="en">This site uses no advertising and no cookies.</span></p>
       <p><span lang="en">To learn which pages are read, we count visits with Vercel Web Analytics, a service of our web host. It records the page, the site you came from, your country, and the type of device and browser, and it counts downloads of PDF files and clicks on links to other sites. It sets no cookies and stores no personal data: visitors are counted with an anonymous code that is deleted after 24 hours, and we see only totals. Vercel Inc. processes these statistics on servers outside Taiwan.</span></p>
       <p><span lang="en">Your choice of language and text size is saved only in your own browser. If you write to us, your message is used only to answer you and is not passed on. Applications for Field Days are handled as described in the notice on that page.</span></p>
+      <p><span lang="en">If you appear in a photo and would rather not be shown, write to info@studio-syntropy.com. We will remove or replace the photo, or blur your face.</span></p>
     </section>
     <section class="foot-panel" id="credits" aria-label="Credits 致謝與圖片來源" hidden>
       <p><span lang="en">Method: syntropic agriculture, founded by Ernst Götsch (<a href="https://agendagotsch.com/en/" target="_blank" rel="noopener">agendagotsch.com<span class="sr-only"> (opens in a new tab)</span></a>).</span></p>

@@ -344,9 +344,15 @@ details.data summary{cursor:pointer;min-height:44px;display:inline-flex;align-it
 .cv-row span:first-child{color:var(--ink-soft);font-variant-numeric:tabular-nums}
 
 /* contact & footer */
-.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem;margin-top:2.25rem}
-@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
-.contact-item{display:grid;gap:.4rem;padding-top:1rem;border-top:1px solid rgba(245,241,230,.3);min-width:0}
+/* contact: email first, with phone, LINE and place beside it; column widths by the golden section (29 Dec 2026) */
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1.618fr)) repeat(2,minmax(0,1fr));gap:1.5rem 2rem;margin-top:2.25rem}
+@media (max-width:1100px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.contact-grid{grid-template-columns:1fr}}
+.contact-act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.35rem}
+.go{display:inline-flex;align-items:center;font-size:.95rem;font-weight:700;min-height:44px;padding:0 1rem;border-radius:999px;border:1.5px solid rgba(245,241,230,.6);color:var(--band-ink);text-decoration:none}
+.go:hover{border-color:var(--sunlight);text-decoration:underline}
+.go.main{background:#F5F1E6;color:#1D3A26;border-color:#F5F1E6}
+.contact-item{display:grid;gap:.4rem;align-content:start;padding-top:1rem;border-top:1px solid rgba(245,241,230,.3);min-width:0}
 .contact-item .val{font-size:var(--step-1);overflow-wrap:anywhere;user-select:all}
 .copy{justify-self:start;font:inherit;font-size:.95rem;font-weight:700;background:transparent;color:var(--band-ink);border:1.5px solid rgba(245,241,230,.6);border-radius:999px;min-height:44px;padding:0 1rem;cursor:pointer}
 .copy:hover{border-color:var(--sunlight)}
@@ -540,7 +546,7 @@ html[lang="zh-Hant"] .step-text h3{line-height:1.3;letter-spacing:.02em}
 .crumbs{font-size:var(--step--1);margin-bottom:1.5rem}
 .crumbs a{min-height:44px;display:inline-flex;align-items:center}
 .post-page h1{font-family:var(--display);font-size:clamp(1.85rem,1.35rem + 2vw,2.7rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:.4rem 0 1.5rem}
-.post-page time{color:var(--ink-soft);font-size:var(--step--1)}
+.post-page time,.post-date{color:var(--ink-soft);font-size:var(--step--1)}
 .post-page .cover{width:100%;border-radius:4px;margin-bottom:2rem;max-height:30rem;object-fit:cover}
 .post-body{display:grid;gap:1.1rem}
 .post-body h2{font-size:var(--step-2);margin-top:1.25rem;letter-spacing:-.02em}
@@ -780,15 +786,15 @@ document.addEventListener('click',function(e){
     <nav class="story-rail" aria-label="Story steps 故事步驟"><ol><li><a href="#step-1" data-step="1">2024.11</a></li><li><a href="#step-2" data-step="2">2025.09</a></li><li><a href="#step-3" data-step="3">2026.03</a></li><li><a href="#step-4" data-step="4">2026.07</a></li><li><a href="#step-5" data-step="5">2026.09</a></li></ol></nav>
     <ol class="steps">
       <li class="step" id="step-1">
-        <div class="step-media"><figure><img src="../img/s-gft-2024-11.jpg" alt="Open gravel ground with the first log lines laid out, a small tractor and the old orchard behind" loading="lazy" width="1600" height="702"><figcaption class="media-cap"><span lang="zh-Hant">花蓮慈濟大學耕福田農場。</span></figcaption></figure></div>
+        <div class="step-media"><figure><img src="../img/s-gft-2024-11.jpg" alt="開闊的礫石地上鋪著第一批原木線，旁有一輛小型曳引機，後方是老果園" loading="lazy" width="1600" height="702"><figcaption class="media-cap"><span lang="zh-Hant">花蓮慈濟大學耕福田農場。</span></figcaption></figure></div>
         <div class="step-text">
           <p class="step-date"><span lang="zh-Hant">2024 年 11 月</span></p>
           <h3><span lang="zh-Hant">礫石地與老果園</span></h3>
-          <p><span lang="zh-Hant">一座十年的刺果番荔枝果園，位於淺薄、多石、幾乎沒有有機質的石灰質土地上。第一批原木線鋪在裸露的礫石上。</span></p>
+          <p><span lang="zh-Hant">一座樹齡約十年的刺果番荔枝果園，位於淺薄、多石、幾乎沒有有機質的石灰質土地上。第一批原木線鋪在裸露的礫石上。</span></p>
         </div>
       </li>
       <li class="step" id="step-2">
-        <div class="step-media"><figure><img src="../img/bed-syn.jpg" alt="Bed managed with syntropic agroforestry principles: banana trunks, wood chips and pruned leaves with dense green cover" loading="lazy" width="1074" height="348"><figcaption class="media-cap"><span lang="zh-Hant">以趨合農業原則管理、覆蓋修剪生物量的植床。</span></figcaption></figure></div>
+        <div class="step-media"><figure><img src="../img/bed-syn.jpg" alt="以趨合農業原則管理的植床：香蕉莖幹、木屑與修剪下的葉片，上方綠意茂密" loading="lazy" width="1074" height="348"><figcaption class="media-cap"><span lang="zh-Hant">以趨合農業原則管理、覆蓋修剪生物量的植床。</span></figcaption></figure></div>
         <div class="step-text">
           <p class="step-date"><span lang="zh-Hant">2025 年 9 月</span></p>
           <h3><span lang="zh-Hant">樹列下的土壤開始累積</span></h3>
@@ -797,8 +803,8 @@ document.addEventListener('click',function(e){
       </li>
       <li class="step" id="step-3">
         <div class="step-media"><div class="pair">
-            <figure><img src="../img/gft-diverse-a2.jpg" alt="Tree line A2 at Gengfutian: banana with a bunch of fruit, moringa, taro, cassava and young fruit trees above a mulch of cut leaves, mountains behind" loading="lazy" width="1600" height="1200"></figure>
-            <figure><img src="../img/gft-papaya.jpg" alt="A papaya tree heavy with green fruit between cassava, banana, lemongrass and young trees in the Gengfutian food forest" loading="lazy" width="1280" height="960"></figure>
+            <figure><img src="../img/gft-diverse-a2.jpg" alt="耕福田 A2 樹列：結著果串的香蕉、辣木、千年芋、樹薯與幼齡果樹，地面覆蓋切碎的葉片，後方是山" loading="lazy" width="1600" height="1200"></figure>
+            <figure><img src="../img/gft-papaya.jpg" alt="耕福田食物森林中結滿青果的木瓜樹，周圍是樹薯、香蕉、香茅與幼樹" loading="lazy" width="1280" height="960"></figure>
           </div><p class="media-cap"><span lang="zh-Hant">耕福田：2025 年 11 月的 A2 樹列，有香蕉、辣木、芋頭與樹薯；以及在樹薯與香蕉間結實的木瓜。</span></p></div>
         <div class="step-text">
           <p class="step-date"><span lang="zh-Hant">2026 年 3 月</span></p>
@@ -809,8 +815,8 @@ document.addEventListener('click',function(e){
       </li>
       <li class="step" id="step-4">
         <div class="step-media"><div class="pair pair-tall">
-            <figure><img src="../img/bio-bee.jpg" alt="A honeybee with pollen on its legs resting on the edge of a taro leaf" loading="lazy" width="900" height="1200"></figure>
-            <figure><img src="../img/bio-moth.jpg" alt="A black and yellow clearwing moth on a Bidens flower among green leaves" loading="lazy" width="900" height="1200"></figure>
+            <figure><img src="../img/bio-bee.jpg" alt="腿上沾著花粉的蜜蜂停在芋葉邊緣" loading="lazy" width="900" height="1200"></figure>
+            <figure><img src="../img/bio-moth.jpg" alt="一隻黑黃相間的透翅天蛾停在綠葉間的咸豐草花上" loading="lazy" width="900" height="1200"></figure>
           </div><p class="media-cap"><span lang="zh-Hant">耕福田的蜜蜂停在芋葉上，透翅蛾停在大花咸豐草上。</span></p></div>
         <div class="step-text">
           <p class="step-date"><span lang="zh-Hant">2026 年 7–10 月</span></p>
@@ -821,8 +827,8 @@ document.addEventListener('click',function(e){
       </li>
       <li class="step" id="step-5">
         <div class="step-media"><figure class="ba" style="--ar:16/9">
-            <img class="before" src="../img/gft-ba-before.jpg" alt="Before: young tree lines with logs and pruned branches on stony ground, the old orchard and houses behind" loading="lazy" width="1280" height="720">
-            <img class="after" src="../img/gft-ba-after.jpg" alt="After: the same area as a dense, closed food forest with banana, below the mountain" loading="lazy" width="1280" height="720">
+            <img class="before" src="../img/gft-ba-before.jpg" alt="施作前：多石地面上的年輕樹列，鋪有原木與修剪枝條，後方是老果園與房屋" loading="lazy" width="1280" height="720">
+            <img class="after" src="../img/gft-ba-after.jpg" alt="施作後：同一區域已成為茂密鬱閉的食物森林，長著香蕉，後方是山" loading="lazy" width="1280" height="720">
             <span class="divider" aria-hidden="true"></span><span class="knob" aria-hidden="true">⇆</span>
             <span class="lbl b" aria-hidden="true">2025.09</span><span class="lbl a" aria-hidden="true">2026.09</span>
             <input type="range" min="0" max="100" value="50" id="ba-gft" aria-label="Before and after comparison, Gengfutian Farm 耕福田前後對照">
@@ -857,16 +863,16 @@ document.addEventListener('click',function(e){
         </div>
         <div class="proj-media">
           <figure class="ba lead" style="--ar:16/9">
-            <img class="before" src="../img/hda-ba-before.jpg" alt="Before: an open lawn with string lines marking the future tree lines, a pile of wood chips on the right and a palm in the foreground" loading="lazy" width="1280" height="720">
-            <img class="after" src="../img/hda-ba-after.jpg" alt="After: the same area with flowering cosmos in the alley between tall tree lines with banana and castor" loading="lazy" width="1280" height="720">
+            <img class="before" src="../img/hda-ba-before.jpg" alt="施作前：開闊的草地上以拉線標示未來的樹列，右側有一堆木屑，前方有一棵棕櫚" loading="lazy" width="1280" height="720">
+            <img class="after" src="../img/hda-ba-after.jpg" alt="施作後：同一區域，高大的樹列長著香蕉與蓖麻，樹列之間的通道開滿波斯菊" loading="lazy" width="1280" height="720">
             <span class="divider" aria-hidden="true"></span><span class="knob" aria-hidden="true">⇆</span>
-            <span class="lbl b" aria-hidden="true">2026.02</span><span class="lbl a" aria-hidden="true">2026.10</span>
+            <span class="lbl b" aria-hidden="true">2026.03</span><span class="lbl a" aria-hidden="true">2026.10</span>
             <input type="range" min="0" max="100" value="50" id="ba-hda" aria-label="Before and after comparison, HDARES demonstration plot 花蓮農改場示範區前後對照">
           </figure>
-          <p class="media-cap" style="margin:.4rem 0 .9rem"><span lang="zh-Hant">花蓮農改場示範區，2026 年 2 月與 10 月。</span></p>
+          <p class="media-cap" style="margin:.4rem 0 .9rem"><span lang="zh-Hant">花蓮農改場示範區，2026 年 3 月與 10 月。</span></p>
           <div class="pair" style="margin-bottom:.75rem">
-            <figure><img src="../img/hda-jian-setup.jpg" alt="Ji'an demonstration plot at setup: rows of young seedlings between paths of wood chips, a log edge with young trees on the right and people working in the background" loading="lazy" width="1280" height="721"></figure>
-            <figure><img src="../img/hda-jian-perilla.jpg" alt="Ji'an demonstration plot in August 2026: three people harvesting along a row of purple perilla beside a tree line with banana and pigeon pea" loading="lazy" width="1280" height="721"></figure>
+            <figure><img src="../img/hda-jian-setup.jpg" alt="吉安示範區建置時：木屑步道之間一排排幼苗，右側以原木鑲邊並種有幼樹，後方有人工作" loading="lazy" width="1280" height="721"></figure>
+            <figure><img src="../img/hda-jian-perilla.jpg" alt="2026 年 8 月的吉安示範區：三人沿著一排紫蘇採收，旁邊樹列長著香蕉與樹豆" loading="lazy" width="1280" height="721"></figure>
           </div>
           <p class="media-cap" style="margin-top:-.25rem"><span lang="zh-Hant">原住民與機能性作物研究室示範區（吉安）：2026 年 4 月建置，以及同一批植栽行於 2026 年 8 月的樣貌。</span></p>
         </div>
@@ -875,7 +881,7 @@ document.addEventListener('click',function(e){
           <dl class="facts">
             <dt><span lang="zh-Hant">地點</span></dt><dd><span lang="zh-Hant">花蓮 吉安</span></dd>
             <dt><span lang="zh-Hant">面積</span></dt><dd>2,000 m²</dd>
-            <dt><span lang="zh-Hant">期間</span></dt><dd><span lang="zh-Hant">2026 年至今</span></dd>
+            <dt><span lang="zh-Hant">期間</span></dt><dd><span lang="zh-Hant">2026 年</span></dd>
             <dt><span lang="zh-Hant">角色</span></dt><dd><span lang="zh-Hant">設計、課程、顧問諮詢</span></dd>
           </dl>
         </div>
@@ -887,10 +893,10 @@ document.addEventListener('click',function(e){
           <h3 id="p-hda-oc"><span lang="zh-Hant" class="zh-h1">農業部花蓮區農業改良場<wbr>有機中心</span></h3>
         </div>
         <div class="proj-media">
-          <figure class="lead"><img src="../img/hda-oc-alleys.jpg" alt="The trial field at sunset: green manure fills the alleys between mulched tree lines with young banana plants, a row of trees and mountains behind" loading="lazy" width="1138" height="640"><figcaption class="media-cap"><span lang="zh-Hant">種植後不到兩週：綠肥已長滿覆蓋樹列之間的行間。</span></figcaption></figure>
+          <figure class="lead"><img src="../img/hda-oc-alleys.jpg" alt="夕陽下的試驗田：綠肥長滿樹列之間的通道，樹列鋪有覆蓋物並種著小香蕉，後方是一排樹與山" loading="lazy" width="1138" height="640"><figcaption class="media-cap"><span lang="zh-Hant">種植後不到兩週：綠肥已長滿覆蓋樹列之間的行間。</span></figcaption></figure>
           <div class="pair">
-            <figure><img src="../img/hda-oc-first-day.jpg" alt="The bare, stony field on the first planting day: string lines mark the tree lines, two people plant the first young tree, potted trees and logs lie in the foreground, forest and mountains under white clouds behind" loading="lazy" width="1600" height="1200"></figure>
-            <figure><img src="../img/hda-oc-cassava.jpg" alt="Cassava cuttings putting out their first palmate leaves through a mulch of dry leaves and wood chips" loading="lazy" width="1108" height="831"></figure>
+            <figure><img src="../img/hda-oc-first-day.jpg" alt="種植首日裸露多石的田地：拉線標示樹列，兩人種下第一棵小樹，前方放著盆苗與原木，後方是森林與白雲下的山" loading="lazy" width="1600" height="1200"></figure>
+            <figure><img src="../img/hda-oc-cassava.jpg" alt="樹薯插枝從枯葉與木屑覆蓋中長出第一批掌狀葉" loading="lazy" width="1108" height="831"></figure>
           </div>
           <p class="media-cap"><span lang="zh-Hant">2026 年 11 月 17 日第一天種植，以及從落葉覆蓋中萌芽的樹薯插枝。</span></p>
         </div>
@@ -912,10 +918,10 @@ document.addEventListener('click',function(e){
           <h3 id="p-my"><span lang="zh-Hant">馬來西亞：Noble Gateway 與 Kira 有機農場</span></h3>
         </div>
         <div class="proj-media">
-          <figure class="lead"><img src="../img/ngm-before-after.jpg" alt="Noble Gateway, labelled before and after: a tilled bed in a grass field, then banana, cassava and young trees growing on a bed edged with logs" loading="lazy" width="1600" height="901"></figure>
+          <figure class="lead"><img src="../img/ngm-before-after.jpg" alt="Noble Gateway 前後對照：草地中翻耕過的植床，以及後來在原木鑲邊的植床上生長的香蕉、樹薯與幼樹" loading="lazy" width="1600" height="901"></figure>
           <div class="pair">
-            <figure><img src="../img/ngm-food-forest.jpg" alt="Walking through the dense food forest at Noble Gateway, between banana, castor and tall grasses" loading="lazy" width="1280" height="720"></figure>
-            <figure><img src="../img/kira-treeline.jpg" alt="A new tree line at Kira Organic Farm right after planting: bamboo stakes and young banana in a thick layer of pruned leaves" loading="lazy" width="960" height="1280"></figure>
+            <figure><img src="../img/ngm-food-forest.jpg" alt="走在 Noble Gateway 茂密的食物森林中，兩旁是香蕉、蓖麻與高草" loading="lazy" width="1280" height="720"></figure>
+            <figure><img src="../img/kira-treeline.jpg" alt="Kira 有機農場剛種植完成的新樹列：厚厚的修剪葉片中立著竹樁與小香蕉" loading="lazy" width="960" height="1280"></figure>
           </div>
           <p class="media-cap"><span lang="zh-Hant">Noble Gateway（烏魯冷岳）：前後對照與如今的食物森林。右：Kira 有機農場剛種植的樹列，2026 年。</span></p>
         </div>
@@ -935,7 +941,7 @@ document.addEventListener('click',function(e){
       <h3 class="mp-title" id="mp-title"><span lang="zh-Hant">其他案例</span></h3>
       <ul class="mp-list">
       <li class="mp-item">
-        <img src="../img/wenlin-garden.jpg" alt="Community garden in Wenlin Village: dense herbs, shrubs and young trees around a lawn with a bamboo deer, raised bamboo beds behind" loading="lazy" width="960" height="720">
+        <img src="../img/wenlin-garden.jpg" alt="文林里社區花園：草坪上有一隻竹編鹿，周圍是茂密的香草、灌木與幼樹，後方有竹製高架植床" loading="lazy" width="960" height="720">
         <div class="mp-text">
           <h4><span lang="zh-Hant">文林里</span></h4>
           <p class="mp-meta"><span lang="zh-Hant">台北 北投區 · 2025 年至今</span></p>
@@ -944,7 +950,7 @@ document.addEventListener('click',function(e){
         </div>
       </li>
       <li class="mp-item">
-        <img src="../img/bw-nests.jpg" alt="People building a round nest bed of logs, branches and cut grass on a meadow" loading="lazy" width="960" height="720">
+        <img src="../img/bw-nests.jpg" alt="人們在草地上以原木、枝條與割下的草堆築圓形的巢狀植床" loading="lazy" width="960" height="720">
         <div class="mp-text">
           <h4><span lang="zh-Hant">雲林縣私立<wbr>福智高級中學</span></h4>
           <p class="mp-meta"><span lang="zh-Hant">雲林 · 2025 年</span></p>
@@ -953,7 +959,7 @@ document.addEventListener('click',function(e){
         </div>
       </li>
       <li class="mp-item">
-        <img src="../img/dqm-after.jpg" alt="Dense young food forest with banana and fruit trees below the mountains, December 2024" loading="lazy" width="960" height="720">
+        <img src="../img/dqm-after.jpg" alt="2024 年 12 月，山腳下年輕而茂密的食物森林，長著香蕉與果樹" loading="lazy" width="960" height="720">
         <div class="mp-text">
           <h4><span lang="zh-Hant">清美農場食物森林</span></h4>
           <p class="mp-meta"><span lang="zh-Hant">秀林鄉 加灣部落<wbr>（太魯閣族） · 2024 年</span></p>
@@ -962,7 +968,7 @@ document.addEventListener('click',function(e){
         </div>
       </li>
       <li class="mp-item">
-        <img src="../img/farach-garden.jpg" alt="Garden of a private residence with bromeliads, palms and flowering shrubs" loading="lazy" width="960" height="720">
+        <img src="../img/farach-garden.jpg" alt="私人住宅的花園，種有鳳梨科植物、棕櫚與開花灌木" loading="lazy" width="960" height="720">
         <div class="mp-text">
           <span class="tag"><span lang="zh-Hant">景觀設計</span></span>
           <h4><span lang="zh-Hant">Farach 私人住宅</span></h4>
@@ -980,7 +986,7 @@ document.addEventListener('click',function(e){
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="wrap about">
     <figure>
-      <img src="../img/tobias-field.jpg" alt="Tobias Chen in a food forest with course participants" loading="lazy" width="1200" height="676">
+      <img src="../img/tobias-field.jpg" alt="陳拓彼與課程學員在食物森林中" loading="lazy" width="1200" height="676">
     </figure>
     <div>
       <p class="eyebrow"><span lang="zh-Hant">創辦人</span></p>
@@ -997,8 +1003,10 @@ document.addEventListener('click',function(e){
       <div class="cv">
         <div class="cv-row"><span>2026</span><span><span lang="zh-Hant">植物健康金字塔；氧化還原電位與 pH（Regen Ag Academy）</span></span></div>
         <div class="cv-row"><span>2024, 2026</span><span><span lang="zh-Hant">隨 Namaste Messerschmidt（巴西）與 Scott Gallant 進修趨合農業</span></span></div>
-        <div class="cv-row"><span>2021</span><span><span lang="zh-Hant">Soil Food Web School 基礎與實驗室技術認證；樸門設計課程</span></span></div>
+        <div class="cv-row"><span>2021</span><span><span lang="zh-Hant">Soil Food Web School 基礎課程，優異結業（含顯微鏡檢測）；樸門設計課程</span></span></div>
         <div class="cv-row"><span>2021–2024</span><span><span lang="zh-Hant">德國 Auenhof Pabstthum 土壤健康顧問</span></span></div>
+        <div class="cv-row"><span>2021–2022</span><span><span lang="zh-Hant">希臘 Tinos Ecolodge 蔬菜栽培與土壤評估</span></span></div>
+        <div class="cv-row"><span>2007–2019</span><span><span lang="zh-Hant">哥斯大黎加與德國 景觀設計與園藝</span></span></div>
         <div class="cv-row"><span><span lang="zh-Hant">語言</span></span><span><span lang="zh-Hant">德文、英文、華語（學習中）、西班牙文（基礎）</span></span></div>
       </div>
     </div>
@@ -1037,17 +1045,22 @@ document.addEventListener('click',function(e){
     <div class="wrap">
       <p class="eyebrow"><span lang="zh-Hant">聯絡</span></p>
       <h2 id="contact-title" style="margin-top:.9rem"><span lang="zh-Hant">歡迎與我們分享您的土地。</span></h2>
-      <p class="muted" style="margin-top:1rem;max-width:36em"><span lang="zh-Hant">現場勘查、設計案，以及團體或機構課程，皆歡迎洽詢。</span></p>
+      <p class="muted" style="margin-top:1rem;max-width:36em"><span lang="zh-Hant">現場勘查、設計案，以及團體或機構課程，皆歡迎洽詢。專案通常從現場勘查開始，接著是設計、共同種植與定期輔導。</span></p>
       <div class="contact-grid">
         <div class="contact-item">
           <span class="muted"><span lang="zh-Hant">電子郵件</span></span>
           <span class="val">info@studio-syntropy.com</span>
-          <button class="copy" type="button" data-copy="info@studio-syntropy.com"><span lang="zh-Hant">複製電子郵件</span></button>
+          <p class="contact-act"><a class="go main" href="mailto:info@studio-syntropy.com"><span lang="zh-Hant">寫電子郵件</span></a> <button class="copy" type="button" data-copy="info@studio-syntropy.com"><span lang="zh-Hant">複製電子郵件</span></button></p>
         </div>
         <div class="contact-item">
           <span class="muted"><span lang="zh-Hant">電話</span></span>
           <span class="val">+886 909 572 694</span>
-          <button class="copy" type="button" data-copy="+886909572694"><span lang="zh-Hant">複製電話號碼</span></button>
+          <p class="contact-act"><a class="go" href="tel:+886909572694"><span lang="zh-Hant">撥打電話</span></a> <button class="copy" type="button" data-copy="+886909572694"><span lang="zh-Hant">複製電話號碼</span></button></p>
+        </div>
+        <div class="contact-item">
+          <span class="muted">LINE</span>
+          <span class="val">syntropictaiwan</span>
+          <p class="contact-act"><a class="go" href="https://line.me/ti/p/~syntropictaiwan" target="_blank" rel="noopener"><span lang="zh-Hant">開啟 LINE</span><span class="sr-only"><span lang="zh-Hant">（在新分頁開啟）</span></span></a></p>
         </div>
         <div class="contact-item">
           <span class="muted"><span lang="zh-Hant">所在地</span></span>
@@ -1112,6 +1125,7 @@ document.addEventListener('click',function(e){
       <p><span lang="zh-Hant">本網站不使用廣告，也不使用 Cookie。</span></p>
       <p><span lang="zh-Hant">為了解哪些頁面受到閱讀，我們使用網站主機服務商提供的 Vercel Web Analytics 統計造訪情形。此服務記錄瀏覽的頁面、您來自的網站、您所在的國家，以及裝置與瀏覽器類型，並統計 PDF 檔案的下載次數與前往其他網站的連結點擊次數。此服務不設定 Cookie，也不儲存個人資料：訪客以匿名代碼計算，該代碼於 24 小時後刪除，我們只看到總數。這些統計資料由 Vercel Inc. 在台灣境外的伺服器處理。</span></p>
       <p><span lang="zh-Hant">您選擇的語言與字級僅儲存在您自己的瀏覽器中。若您來信，內容僅用於回覆您，不會提供給第三方。田間日的申請資料，依該頁面所載的說明處理。</span></p>
+      <p><span lang="zh-Hant">若您出現在照片中而不希望公開，請來信 info@studio-syntropy.com，我們會移除或更換照片，或將臉部模糊處理。</span></p>
     </section>
     <section class="foot-panel" id="credits" aria-label="Credits 致謝與圖片來源" hidden>
       <p><span lang="zh-Hant">方法：趨合農業，由恩斯特・葛奇（Ernst Götsch）創立（<a href="https://agendagotsch.com/en/" target="_blank" rel="noopener">agendagotsch.com<span class="sr-only">（在新分頁開啟）</span></a>）。</span></p>

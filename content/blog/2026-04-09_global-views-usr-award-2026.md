@@ -1,6 +1,7 @@
 ---
 title: Award-Winning Resilience: Tzu Chi University Recognised for Its Food Forests in Hualien
 date: 2026-04-09
+updated: 2026-12-02
 slug: global-views-usr-award-2026
 description: Tzu Chi University received a 2026 Global Views USR Merit Award for its food forests in Hualien, designed and managed with syntropic agroforestry principles. What the project does and where it goes next.
 cover: img/blog/blog-tcu-5.jpg

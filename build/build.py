@@ -103,6 +103,16 @@ def fmt_date(d, lang):
     if lang == 'zh-Hant': return '%d 年 %d 月 %d 日' % (y, m, dd)
     return datetime.date(y, m, dd).strftime('%-d %B %Y')
 
+def updated_line(p, lang='en'):
+    """'Updated <date>' after the post date, when the front matter has an 'updated:' line."""
+    if not p.get('updated'): return ''
+    return ' <span class="upd">· Updated <time datetime="%s">%s</time></span>' % (p['updated'], fmt_date(p['updated'], lang))
+
+def alt_lang(s, lang):
+    """Photo descriptions: data-alt-zh replaces alt on the Chinese pages and is dropped on the English ones."""
+    if lang == 'zh-Hant': return re.sub(r'alt="[^"]*" data-alt-zh="([^"]*)"', r'alt="\1"', s)
+    return re.sub(r' data-alt-zh="[^"]*"', '', s)
+
 def short(t, n=150): return t if len(t) <= n else t[:t.rfind(' ', 0, n)] + '…'
 
 # ---------------------------------------------------------------- page assembly
@@ -178,7 +188,7 @@ def build():
                  .replace('href="#guidebook"', 'href="%steaching/index.html#guidebook"' % root))
 
     def lang_body(lang, prefix, href_en, href_zh, home=None, src_body=None):
-        b = strip_lang(src_body if src_body is not None else body, OTHER[lang])
+        b = alt_lang(strip_lang(src_body if src_body is not None else body, OTHER[lang]), lang)
         b = link_pages(b, lang, prefix)
         b = b.replace('{{HREF_EN}}', href_en).replace('{{HREF_ZH}}', href_zh)
         b = b.replace('{{CUR_EN}}', 'aria-current="page"' if lang == 'en' else '').replace('{{CUR_ZH}}', 'aria-current="page"' if lang == 'zh-Hant' else '')
@@ -209,8 +219,8 @@ def build():
     def shell(prefix, main_html, lang='en', href_en=None, href_zh=None):
         home = prefix + ('zh/' if lang == 'zh-Hant' else '') + 'index.html'
         b = lang_body(lang, prefix, href_en or prefix + 'index.html', href_zh or prefix + 'zh/index.html', home=home)
-        a = b.index('<main id="main" tabindex="-1">') + len('<main id="main" tabindex="-1">'); z = b.index('</main>')
         b = b.replace('<a class="brand" href="#top"', '<a class="brand" href="%s"' % home, 1)  # logo goes to the home page
+        a = b.index('<main id="main" tabindex="-1">') + len('<main id="main" tabindex="-1">'); z = b.index('</main>')
         foot = re.search(r'<footer class="wrap foot".*?</footer>', b, re.S).group(0)  # same footer (with Privacy, Accessibility, Credits) on every page
         return b[:a] + '\n' + main_html + '\n<div class="band band-foot">\n  ' + foot + '\n</div>\n' + b[z:]
 
@@ -222,14 +232,14 @@ def build():
         more = ''.join('<li><a class="bl" href="../%s/index.html"><img src="%s%s" alt="" loading="lazy" width="320" height="240"><span><time datetime="%s">%s</time><span class="bl-t">%s</span></span></a></li>' % (q['slug'], pre, q['cover'], q['date'], fmt_date(q['date'], 'en'), esc(q['title'])) for q in others)
         main = ('<article class="post-page" aria-labelledby="post-title"><div class="wrap">'
                 '<nav class="crumbs" aria-label="Breadcrumb"><a href="%sindex.html">Home</a> / <a href="../index.html">Blog</a></nav>'
-                '<time datetime="%s">%s</time><h1 id="post-title">%s</h1>'
+                '<p class="post-date"><time datetime="%s">%s</time>%s</p><h1 id="post-title">%s</h1>'
                 '<img class="cover" src="%s%s" alt="%s" fetchpriority="high">'
                 '<div class="post-body">%s</div>'
                 '<div class="post-end"><a class="btn ghost" href="../index.html">← All posts</a><a class="btn" href="%sindex.html#contact">Contact the studio</a></div>'
                 '<h2 class="sr-only" id="more-h">More posts</h2><ul class="blog-list" aria-labelledby="more-h" style="margin-top:2rem">%s</ul>'
-                '</div></article>') % (pre, p['date'], fmt_date(p['date'], 'en'), esc(p['title']), pre, p['cover'], esc(p['cover_alt']), markdown(p['body'], pre), pre, more)
+                '</div></article>') % (pre, p['date'], fmt_date(p['date'], 'en'), updated_line(p), esc(p['title']), pre, p['cover'], esc(p['cover_alt']), markdown(p['body'], pre), pre, more)
         ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': p['title'], 'description': p['description'],
-              'datePublished': p['date'], 'image': SITE + '/' + p['cover'], 'url': url, 'inLanguage': 'en',
+              'datePublished': p['date'], 'dateModified': p.get('updated', p['date']), 'image': SITE + '/' + p['cover'], 'url': url, 'inLanguage': 'en',
               'author': {'@type': 'Person', '@id': SITE + '/#tobias', 'name': 'Tobias Chen'}, 'publisher': {'@id': SITE + '/#studio', '@type': 'Organization', 'name': 'Studio Syntropy', 'logo': {'@type': 'ImageObject', 'url': SITE + '/img/v8-app-icon.png'}},
               'mainEntityOfPage': url}
         title = '%s | Studio Syntropy' % p['title']
@@ -263,7 +273,7 @@ def build():
         alts = [('en', urls['en']), ('zh-Hant', urls['zh-Hant']), ('x-default', urls['en'])]
         for lang, rel, pre, href_en, href_zh in [('en', '%s/index.html' % name, '../', 'index.html', '../zh/%s/index.html' % name),
                                                 ('zh-Hant', 'zh/%s/index.html' % name, '../../', '../../%s/index.html' % name, 'index.html')]:
-            blk = strip_lang(block, OTHER[lang])
+            blk = alt_lang(strip_lang(block, OTHER[lang]), lang)
             blk = re.sub(r'<h2 id="(\w+-title)"([^>]*)>(.*?)</h2>', r'<h1 id="\1"\2>\3</h1>', blk, count=1, flags=re.S)
             blk = fix_paths(link_pages(blk, lang, pre), pre, pre + ('zh/' if lang == 'zh-Hant' else '') + 'index.html')
             blk = blk.replace('<h3', '<h3 aria-level="2"').replace('<h4', '<h4 aria-level="3"')  # no h2 on these pages: keep the look, fix the outline
@@ -277,7 +287,7 @@ def build():
 
     # ---- sitemap & robots
     today = datetime.date.today().isoformat()
-    urls = [(SITE + '/', today), (SITE + '/zh', today), (SITE + '/research', today), (SITE + '/zh/research', today), (SITE + '/teaching', today), (SITE + '/zh/teaching', today), (SITE + '/tools', today), (SITE + '/zh/tools', today), (SITE + '/field-days', today), (SITE + '/zh/field-days', today), (SITE + '/blog', posts[0]['date'])] + [('%s/blog/%s' % (SITE, p['slug']), p['date']) for p in posts]
+    urls = [(SITE + '/', today), (SITE + '/zh', today), (SITE + '/research', today), (SITE + '/zh/research', today), (SITE + '/teaching', today), (SITE + '/zh/teaching', today), (SITE + '/tools', today), (SITE + '/zh/tools', today), (SITE + '/field-days', today), (SITE + '/zh/field-days', today), (SITE + '/blog', posts[0]['date'])] + [('%s/blog/%s' % (SITE, p['slug']), p.get('updated', p['date'])) for p in posts]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % u for u in urls))
     write('robots.txt', 'User-agent: *\n%s\nSitemap: %s/sitemap.xml\n' % ('Allow: /\nDisallow: /admin/\nDisallow: /api/' if LAUNCH else 'Disallow: /', SITE))
     return written
