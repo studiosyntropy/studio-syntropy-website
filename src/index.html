@@ -212,7 +212,9 @@ html[lang="zh-Hant"] .hero h1{line-height:1.35}
 .mp-role b{color:var(--ink-soft);margin-right:.4em}
 .mp .tag{justify-self:start;font-size:.8125rem;padding:.05rem .55rem}
 
-/* services */
+/* services: always on paper with dark type, in dark mode too, between the dark introduction and the sun band (29 Dec 2026) */
+.onpaper{--paper:#F5F1E6;--paper-2:#EAE3D1;--ink:#1D3A26;--ink-soft:#3F5444;--moss:#3E6A2E;--leaf:#86A646;--sun:#B8B24A;--sunlight:#D7A23E;--line:#CFC5AC;--focus:#0B5CAD;color-scheme:light;background:var(--paper);color:var(--ink)}
+@media (prefers-contrast:more){.onpaper{--ink-soft:#1D3A26;--line:#8C8270}}
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 @media (max-width:760px){.services{grid-template-columns:1fr}}
 @media (min-width:761px){.services.three-up{grid-template-columns:repeat(3,minmax(0,1fr))}.services.three-up .svc{padding:1.75rem 2rem;border-right:1px solid var(--line)}.services.three-up .svc:first-child{padding-left:0}.services.three-up .svc:last-child{padding-right:0;border-right:0}}
@@ -318,13 +320,11 @@ details.data summary{cursor:pointer;min-height:44px;display:inline-flex;align-it
 .book{margin-top:2.5rem;display:grid;gap:.6rem;padding:1.5rem;background:var(--paper-2);border-radius:6px}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,4rem);align-items:start}
-@media (max-width:860px){.about{grid-template-columns:1fr}}
+.about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:start}
+@media (max-width:979px){.about{grid-template-columns:1fr}}
+@media (max-width:1239px){html.ts-2 .about{grid-template-columns:1fr}}
 .about figure{margin:0}
-.about img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:70% 50%}
-.cv{display:grid;margin-top:1.75rem}
-.cv-row{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line);font-size:var(--step--1)}
-.cv-row span:first-child{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.about img{width:100%;aspect-ratio:1.618;object-fit:cover;object-position:70% 50%}
 
 /* contact & footer */
 /* contact: email first, with phone, LINE and place beside it; column widths by the golden section (29 Dec 2026) */
@@ -436,7 +436,9 @@ html[lang="zh-Hant"] .display{line-height:1.22!important;letter-spacing:.02em!im
 }
 .post-card{position:relative}.post-card h3 a::after{content:"";position:absolute;inset:0}.post-card:focus-within{outline:3px solid var(--focus);outline-offset:3px}.post-card h3 a:focus-visible{outline:0}
 .story-end{margin-top:clamp(2rem,5vw,3.5rem)}
-.about-facts{margin:0 0 clamp(2rem,4vw,3rem)}
+.about-facts{margin-bottom:0}
+.about-facts div{align-content:start}
+.about-facts span{text-wrap:balance}
 
 /* ===== v10: stronger editorial look ===== */
 :root{--display:"Bricolage Grotesque","Atkinson Hyperlegible Next","Noto Sans TC",sans-serif}
@@ -448,26 +450,36 @@ h2{font-weight:800;letter-spacing:-.03em}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
 .hero-full::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0A120C 0%,rgba(10,18,12,.922) 14%,rgba(10,18,12,.86) 45%,rgba(10,18,12,.6) 68%,rgba(10,18,12,.15) 90%,rgba(10,18,12,.05) 100%)}
 .hero-over{text-shadow:0 1px 12px rgba(10,18,12,.6)}.hero-full .btn{text-shadow:none}
-.hero-over{display:grid;gap:1.25rem 3rem;padding-top:clamp(8rem,30vh,16rem);padding-bottom:clamp(1.5rem,4vw,2.5rem);width:100%}
+.hero-over{display:grid;gap:1.25rem 3rem;padding-top:clamp(8rem,30vh,16rem);padding-bottom:1.5rem;width:100%}
 .hero-full .eyebrow{color:#F3DDB0}
 .hero-full .display{color:#F5F1E6;max-width:12em!important}
 .hero-full .lede{color:#EDE7D6}
 .hero-full .btn{background:#F5F1E6;color:#1D3A26;border-color:#F5F1E6}
 .hero-full .btn.ghost{background:transparent;color:#F5F1E6}
 .hero-full :focus-visible{outline-color:#8EC5FF}
-.hero-cap{font-size:.875rem;color:#D9D3C2;border-top:1px solid rgba(245,241,230,.25);padding-top:.75rem;margin-top:.5rem}
-@media (min-width:980px){.hero-over{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}.hero-over .eyebrow,.hero-cap{grid-column:1/-1}}
+.hero-over::after{content:"";grid-column:1/-1;border-top:1px solid rgba(245,241,230,.25);margin-top:1.25rem}
+@media (min-width:980px){.hero-over{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}.hero-over .eyebrow{grid-column:1/-1}}
 @media (max-width:640px){.hero-full{min-height:88svh}.hero-full::after{background:linear-gradient(to top,#0A120C 0%,rgba(10,18,12,.93) 14%,rgba(10,18,12,.88) 55%,rgba(10,18,12,.4) 80%,rgba(10,18,12,.1) 100%)}}
 @media (forced-colors:active){.hero-full::after{background:Canvas}.hero-bg{display:none}}
-/* method: the introduction under the first screen; the dark of the photo runs on (29 Dec 2026) */
+/* method: the introduction under the first screen; the dark of the photo runs on; on wide screens it uses the same two columns as the first screen (29 Dec 2026) */
 .method{position:relative;margin-top:-1px;background:linear-gradient(#0A120C,#101C13);color:#EDE7D6;--ink:#EDE7D6;--ink-soft:#EDE7D6;--moss:#F3DDB0;--focus:#8EC5FF}
 .method + .section{border-top:0}
-.method .wrap{padding-block:clamp(2.75rem,6vw,4.75rem) clamp(4rem,8vw,6.5rem)}
+.method .wrap{padding-block:clamp(1.5rem,3vw,2.5rem) clamp(4rem,8vw,6.5rem)}
 .method-text{display:grid;gap:1.15rem;max-width:45.7rem}
+.method-more{display:grid;gap:1.15rem}
 .method-text p{max-width:42rem}
 .method-text h2,.method-text .lede{color:#F5F1E6}
 .method-text .lede{font-size:var(--step-2);line-height:1.4;text-wrap:balance}
 html[lang="zh-Hant"] .method-text .lede{line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+@media (min-width:980px){
+  html:not(.ts-2) .method-text{max-width:none;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:3rem}
+  html:not(.ts-2) .method-more{grid-column:2;grid-row:1/span 3}
+  html:not(.ts-2) .method-text .lede{font-size:clamp(1.5rem,1.05rem + 1.1vw,2rem)}
+}
+@media (min-width:1240px){
+  html.ts-2 .method-text{max-width:none;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:3rem}
+  html.ts-2 .method-more{grid-column:2;grid-row:1/span 3}
+}
 .method .btn{margin-top:.6rem;background:transparent;color:#F5F1E6;border-color:#F5F1E6}
 /* bands */
 .band + .section,.section + .band,.band .section,.sunband,.sunband + .section,.blog{border-top:0!important}
@@ -695,7 +707,7 @@ document.addEventListener('click',function(e){
 
 <!-- HERO -->
 <section class="hero hero-full" aria-labelledby="hero-title">
-  <img class="hero-bg" src="img/hero-chili-gft.jpg" alt="" width="2000" height="1000" fetchpriority="high">
+  <img class="hero-bg" src="img/hero-chili-gft.jpg" alt="Red chili peppers growing along a tree line at Gengfutian Farm, Hualien" data-alt-zh="花蓮耕福田農場沿樹列生長的紅辣椒" width="2000" height="1000" fetchpriority="high">
   <div class="wrap hero-over">
     <p class="eyebrow"><span lang="en">Syntropic agroforestry · Taiwan &amp; Southeast Asia</span><span lang="zh-Hant">趨合農業 · 台灣與東南亞</span></p>
     <h1 id="hero-title" class="display">
@@ -707,7 +719,6 @@ document.addEventListener('click',function(e){
       <p class="hero-links"><a class="btn" href="#services"><span lang="en">Our services</span><span lang="zh-Hant">服務項目</span></a> <a class="btn ghost" href="#field-days"><span lang="en">Join a field day</span><span lang="zh-Hant">參加田間日</span></a> <a class="btn ghost" href="#contact"><span lang="en">Contact</span><span lang="zh-Hant">聯絡我們</span></a></p>
       <!--LATEST-->
     </div>
-    <p class="hero-cap"><span lang="en">Photo: chili peppers planted along a tree line, Gengfutian Farm, Hualien, October 2026.</span><span lang="zh-Hant">照片：花蓮耕福田農場沿樹列種植的辣椒，2026 年 10 月。</span></p>
   </div>
 </section>
 
@@ -717,15 +728,17 @@ document.addEventListener('click',function(e){
     <div class="method-text">
       <h2 id="method-title"><span lang="en">What is syntropic agroforestry?</span><span lang="zh-Hant">什麼是趨合農業？</span></h2>
       <p class="lede"><span lang="en">A method of cultivating land that imitates and accelerates natural succession, the process by which a forest builds itself.</span><span lang="zh-Hant">一種耕作土地的方法，模仿並加速自然演替，也就是森林自我建構的過程。</span></p>
-      <p><span lang="en">Species of different life spans are planted together by their need for light, far more densely than they will finally stand. Management then gives each its space in time: well-timed pruning and removal take the place of natural disturbance, renew growth and build living soil.</span><span lang="zh-Hant">不同壽命的物種依光照需求種在一起，而且種得遠比最終保留下來的更密。隨後的管理讓它們隨著時間各得其所：適時的修剪與移除代替自然擾動，促發新的生長，並養成有生命的土壤。</span></p>
-      <p><span lang="en">Developed by Ernst Götsch, the method sees land as one intelligent organism, built on cooperation, in which every living being has a function, people included. Each intervention aims to leave it richer, while it yields food, medicine and timber.</span><span lang="zh-Hant">這個方法由恩斯特・葛奇（Ernst Götsch）發展而成，將土地視為一個具有智慧、以合作為基礎的生命體，其中每個生命都有其功能，人也包括在內。每一次介入都以讓土地更加豐饒為目標，同時也產出食物、藥材與木材。</span></p>
+      <div class="method-more">
+        <p><span lang="en">Species of different life spans are planted together by their need for light, far more densely than they will finally stand. Management then gives each its space in time: well-timed pruning and removal take the place of natural disturbance, renew growth and build living soil.</span><span lang="zh-Hant">不同壽命的物種依光照需求種在一起，而且種得遠比最終保留下來的更密。隨後的管理讓它們隨著時間各得其所：適時的修剪與移除代替自然擾動，促發新的生長，並養成有生命的土壤。</span></p>
+        <p><span lang="en">Developed by Ernst Götsch, the method sees land as one intelligent organism, built on cooperation, in which every living being has a function, people included. Each intervention aims to leave it richer, while it yields food, medicine and timber.</span><span lang="zh-Hant">這個方法由恩斯特・葛奇（Ernst Götsch）發展而成，將土地視為一個具有智慧、以合作為基礎的生命體，其中每個生命都有其功能，人也包括在內。每一次介入都以讓土地更加豐饒為目標，同時也產出食物、藥材與木材。</span></p>
+      </div>
       <p class="method-link"><a class="btn ghost" href="#story"><span lang="en">See one farm over two years</span><span lang="zh-Hant">看一座農場兩年間的變化</span></a></p>
     </div>
   </div>
 </section>
 
 <!-- SERVICES -->
-<section class="section" id="services" aria-labelledby="services-title">
+<section class="section onpaper" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow"><span lang="en">Services</span><span lang="zh-Hant">服務項目</span></p>
@@ -1201,31 +1214,23 @@ document.addEventListener('click',function(e){
 
 <!-- ABOUT -->
 <section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap about">
-    <figure>
-      <img src="img/tobias-field.jpg" alt="Tobias Chen in a food forest with course participants" data-alt-zh="陳拓彼與課程學員在食物森林中" loading="lazy" width="1200" height="676">
-    </figure>
-    <div>
+  <div class="wrap">
+    <div class="sec-head">
       <p class="eyebrow"><span lang="en">Founder</span><span lang="zh-Hant">創辦人</span></p>
-      <h2 id="about-title" style="margin-top:.9rem"><span lang="en">Tobias Chen</span><span lang="zh-Hant">陳拓彼 Tobias Chen</span></h2>
-      <div class="prose" style="margin-top:1.25rem">
+      <h2 id="about-title"><span lang="en">Tobias Chen</span><span lang="zh-Hant">陳拓彼 Tobias Chen</span></h2>
+    </div>
+    <div class="about">
+      <figure>
+        <img src="img/tobias-field.jpg" alt="Tobias Chen in a food forest with course participants" data-alt-zh="陳拓彼與課程學員在食物森林中" loading="lazy" width="1200" height="676">
+      </figure>
+      <div class="prose">
         <p><span lang="en">Syntropic agroforestry practitioner and educator, with over eleven years of practice in soil health and regenerative agriculture in Costa Rica, the United States, Greece, Germany, Taiwan and Malaysia. He designs and manages the syntropic agroforestry sites of the Tzu Chi University USR Center in Hualien, and works with public institutions such as the Hualien District Agricultural Research and Extension Station and its Organic Center on demonstration plots, courses and consultancy. He founded Studio Syntropy in 2026 to bring this work to farms, communities and institutions.</span><span lang="zh-Hant">趨合農業實踐者與教育者，在哥斯大黎加、美國、希臘、德國、台灣與馬來西亞累積逾十一年土壤健康與再生農業實務經驗。目前負責慈濟大學USR教學研究中心各趨合農業場域的設計與管理，並與農業部花蓮區農業改良場及其有機中心等公部門機構合作，推動示範區、課程與顧問諮詢。2026 年創立趨合工作室，將這些經驗帶給農場、社區與機構。</span></p>
       </div>
+    </div>
     <div class="hero-meta about-facts">
       <div><strong>11+</strong><span><span lang="en">years of practice in soil health and regenerative agriculture, in six countries</span><span lang="zh-Hant">年土壤健康與再生農業實務經驗，遍及六個國家</span></span></div>
-      
       <div><strong>10,000+ m²</strong><span><span lang="en">of systems implemented with syntropic agroforestry principles in Taiwan and Malaysia</span><span lang="zh-Hant">在台灣與馬來西亞依趨合農業原則完成施作的系統面積</span></span></div>
       <div><strong>2026</strong><span><a href="blog/global-views-usr-award-2026/index.html"><span lang="en">Global Views USR Award, with Tzu Chi University</span><span lang="zh-Hant">與慈濟大學共同獲得遠見 USR 獎</span></a></span></div>
-    </div>
-      <div class="cv">
-        <div class="cv-row"><span>2026</span><span><span lang="en">Plant Health Pyramid; Redox potential and pH (Regen Ag Academy)</span><span lang="zh-Hant">植物健康金字塔；氧化還原電位與 pH（Regen Ag Academy）</span></span></div>
-        <div class="cv-row"><span>2024, 2026</span><span><span lang="en">Syntropic agroforestry training with Namaste Messerschmidt (Brazil) and Scott Gallant</span><span lang="zh-Hant">隨 Namaste Messerschmidt（巴西）與 Scott Gallant 進修趨合農業</span></span></div>
-        <div class="cv-row"><span>2021</span><span><span lang="en">Soil Food Web School, Foundation Courses with distinction, including microscopy; Permaculture Design Course</span><span lang="zh-Hant">Soil Food Web School 基礎課程，優異結業（含顯微鏡檢測）；樸門設計課程</span></span></div>
-        <div class="cv-row"><span>2021–2024</span><span><span lang="en">Soil health consultant, Auenhof Pabstthum, Germany</span><span lang="zh-Hant">德國 Auenhof Pabstthum 土壤健康顧問</span></span></div>
-        <div class="cv-row"><span>2021–2022</span><span><span lang="en">Market gardening and soil assessments, Tinos Ecolodge, Greece</span><span lang="zh-Hant">希臘 Tinos Ecolodge 蔬菜栽培與土壤評估</span></span></div>
-        <div class="cv-row"><span>2007–2019</span><span><span lang="en">Landscape design and gardening, Costa Rica and Germany</span><span lang="zh-Hant">哥斯大黎加與德國 景觀設計與園藝</span></span></div>
-        <div class="cv-row"><span><span lang="en">Languages</span><span lang="zh-Hant">語言</span></span><span><span lang="en">German, English, Mandarin (learning), Spanish (basic)</span><span lang="zh-Hant">德文、英文、華語（學習中）、西班牙文（基礎）</span></span></div>
-      </div>
     </div>
   </div>
 </section>
