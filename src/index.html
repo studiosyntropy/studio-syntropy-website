@@ -459,6 +459,32 @@ h2{font-weight:800;letter-spacing:-.03em}
 @media (min-width:980px){.hero-over{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}.hero-over .eyebrow,.hero-cap{grid-column:1/-1}}
 @media (max-width:640px){.hero-full{min-height:88svh}.hero-full::after{background:linear-gradient(to top,rgba(10,18,12,.95) 0%,rgba(10,18,12,.88) 55%,rgba(10,18,12,.4) 80%,rgba(10,18,12,.1) 100%)}}
 @media (forced-colors:active){.hero-full::after{background:Canvas}.hero-bg{display:none}}
+/* method: the introduction under the first screen, in two colours split by the golden section (29 Dec 2026) */
+.method{display:grid;background:#CFDBAA;color:#1D3A26;--ink:#1D3A26;--ink-soft:#1D3A26;--moss:#1D3A26;--paper:#F5F1E6;--focus:#0B3D91}
+.method + .section{border-top:0}
+.method-main,.method-side{padding:clamp(3rem,7vw,5.5rem) var(--gutter-r) clamp(3rem,7vw,5.5rem) var(--gutter)}
+.method-side{background:#2F5527;color:#F5F1E6}
+.method-text{display:grid;gap:1.15rem;max-width:40rem}
+.method-text .eyebrow{margin-bottom:-.25rem}
+.method-text .lede{line-height:1.5;text-wrap:balance}
+.method-idea{font-family:var(--display);font-size:var(--step-2);font-weight:700;line-height:1.28;letter-spacing:-.015em;color:#2F5527;padding-block:.35rem;text-wrap:balance}
+html[lang="zh-Hant"] .method-idea{font-family:var(--font-zh);letter-spacing:.02em;line-height:1.5}
+.method-link{margin-top:.6rem}
+.method-gives h3{font-family:var(--font);font-size:var(--step--1);line-height:1.7;letter-spacing:.1em;text-transform:uppercase;color:#F3DDB0}
+html[lang="zh-Hant"] .method-gives h3{letter-spacing:.16em}
+.method-gives ul{list-style:none;margin:1.1rem 0 0;padding:0;display:grid}
+.method-gives li{display:grid;gap:.1rem;padding:.85rem 0;border-top:1px solid rgba(245,241,230,.28)}
+.method-gives b{font-family:var(--display);font-size:var(--step-2);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--g)}
+html[lang="zh-Hant"] .method-gives b{font-family:var(--font-zh);letter-spacing:.02em;line-height:1.35}
+.method-gives li:nth-child(1){--g:#F3C766}.method-gives li:nth-child(2){--g:#E4CD6C}.method-gives li:nth-child(3){--g:#D3D174}.method-gives li:nth-child(4){--g:#C1D37E}.method-gives li:nth-child(5){--g:#AED48A}.method-gives li:nth-child(6){--g:#9BD397}
+.method-gives li>span{line-height:1.5}
+@media (min-width:640px) and (max-width:999px){.method-gives ul{grid-template-columns:1fr 1fr;column-gap:2rem}}
+@media (min-width:1000px){
+  .method{grid-template-columns:61.8% 38.2%}
+  .method-main{padding-left:max(var(--gutter),calc((100vw - 74rem)/2 + var(--gutter)));padding-right:clamp(2rem,4vw,4rem)}
+  .method-side{padding-left:clamp(2rem,3.2vw,3.25rem);padding-right:max(var(--gutter-r),calc((100vw - 74rem)/2 + var(--gutter-r)))}
+}
+@media (forced-colors:active){.method-side{border-left:1px solid CanvasText}}
 /* bands */
 .band + .section,.section + .band,.band .section,.sunband,.sunband + .section,.blog{border-top:0!important}
 .story.band{--ink:#F5F1E6;--ink-soft:#C9D1C0;--moss:#E3B45A;--line:rgba(245,241,230,.22);--paper:var(--band)}
@@ -693,11 +719,39 @@ document.addEventListener('click',function(e){
       <span lang="zh-Hant" class="zh-h1">讓土地<wbr>朝向豐饒<wbr>生長的設計。</span>
     </h1>
     <div class="hero-side">
-      <p class="lede"><span lang="en">Studio Syntropy integrates natural ecosystem processes into farms and designed landscapes. We plan with succession, strata and soil life, so that land builds its own fertility over time.</span><span lang="zh-Hant">趨合工作室將自然生態系統的運作融入農場與景觀設計。我們以演替、分層與土壤生命為依據進行規劃，讓土地隨時間建立自身的肥力。</span></p>
+      <p class="lede"><span lang="en">Studio Syntropy integrates natural ecosystem processes into farms and designed landscapes. We plan with time, light and soil life, so that land builds its own fertility.</span><span lang="zh-Hant">趨合工作室將自然生態系統的運作融入農場與景觀設計。我們以時間、光照與土壤生命為依據進行規劃，讓土地建立自身的肥力。</span></p>
       <p class="hero-links"><a class="btn" href="#services"><span lang="en">Our services</span><span lang="zh-Hant">服務項目</span></a> <a class="btn ghost" href="#field-days"><span lang="en">Join a field day</span><span lang="zh-Hant">參加田間日</span></a> <a class="btn ghost" href="#contact"><span lang="en">Contact</span><span lang="zh-Hant">聯絡我們</span></a></p>
       <!--LATEST-->
     </div>
     <p class="hero-cap"><span lang="en">Photo: chili peppers planted along a tree line, Gengfutian Farm, Hualien, October 2026.</span><span lang="zh-Hant">照片：花蓮耕福田農場沿樹列種植的辣椒，2026 年 10 月。</span></p>
+  </div>
+</section>
+
+<!-- METHOD: introduction for readers new to syntropic agroforestry (29 Dec 2026) -->
+<section class="method" id="method" aria-labelledby="method-title">
+  <div class="method-main">
+    <div class="method-text">
+      <p class="eyebrow"><span lang="en">The method</span><span lang="zh-Hant">方法</span></p>
+      <h2 id="method-title"><span lang="en">What is syntropic agroforestry?</span><span lang="zh-Hant">什麼是趨合農業？</span></h2>
+      <p class="lede"><span lang="en">A way of growing food and restoring land, modelled on how a forest grows.</span><span lang="zh-Hant">一種師法森林生長、既生產食物也復育土地的方式。</span></p>
+      <p class="method-idea"><span lang="en">In a forest, every living being has a function. Syntropic agroforestry asks what ours could be.</span><span lang="zh-Hant">在森林裡，每個生命都有其功能。趨合農業則問：人的功能可以是什麼？</span></p>
+      <p><span lang="en">We plant trees, food crops and soil-building plants together, each where it finds the light it needs. Pruning plays the part of the storm or the falling tree that opens a forest: light and air come in, nutrients are released, and new growth begins, above the ground and in the soil.</span><span lang="zh-Hant">我們將樹木、食用作物與養護土壤的植物種在一起，各自種在能得到所需光照的位置。修剪所扮演的，是風暴或倒木在森林中的角色：打開樹冠，讓光與空氣進入，養分隨之釋放，新的生長在地面上與土壤中展開。</span></p>
+      <p><span lang="en">Farming then becomes a way of taking part in nature: land can grow richer because we are there, and we learn to see ourselves as part of the whole.</span><span lang="zh-Hant">耕作於是成為參與自然的一種方式：土地能因為有我們而更加豐饒，我們也學會將自己看作整體的一部分。</span></p>
+      <p class="method-link"><a class="btn" href="#story"><span lang="en">See one farm over two years</span><span lang="zh-Hant">看一座農場兩年間的變化</span></a></p>
+    </div>
+  </div>
+  <div class="method-side">
+    <div class="method-gives">
+      <h3><span lang="en">What it can open up</span><span lang="zh-Hant">它能開啟的可能</span></h3>
+      <ul>
+        <li><b><span lang="en">Climate</span><span lang="zh-Hant">氣候</span></b> <span><span lang="en">Shade to work in, cooler air, and carbon held in wood and soil.</span><span lang="zh-Hant">在樹蔭下工作，空氣更涼爽，碳儲存於木材與土壤中。</span></span></li>
+        <li><b><span lang="en">Water</span><span lang="zh-Hant">水</span></b> <span><span lang="en">Covered ground takes in rain and loses less to evaporation.</span><span lang="zh-Hant">有覆蓋的土地留住雨水，也減少蒸發。</span></span></li>
+        <li><b><span lang="en">Soil</span><span lang="zh-Hant">土壤</span></b> <span><span lang="en">Topsoil, structure and soil life can rebuild.</span><span lang="zh-Hant">表土、土壤結構與土壤生命得以重建。</span></span></li>
+        <li><b><span lang="en">Biodiversity</span><span lang="zh-Hant">生物多樣性</span></b> <span><span lang="en">Room for birds, insects, fungi and microbes.</span><span lang="zh-Hant">為鳥類、昆蟲、真菌與微生物留出空間。</span></span></li>
+        <li><b><span lang="en">Food</span><span lang="zh-Hant">食物</span></b> <span><span lang="en">Varied, fresh harvests that can carry a farm through a difficult year.</span><span lang="zh-Hant">多樣而新鮮的收成，能幫助農場度過艱難的年份。</span></span></li>
+        <li><b><span lang="en">Cooperation</span><span lang="zh-Hant">合作</span></b> <span><span lang="en">New chances for small farms, cooperatives and shared work.</span><span lang="zh-Hant">為小農、合作社與共同勞動帶來新的機會。</span></span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -810,10 +864,10 @@ document.addEventListener('click',function(e){
             <img class="before" src="img/gft-ba-before.jpg" alt="Before: young tree lines with logs and pruned branches on stony ground, the old orchard and houses behind" data-alt-zh="施作前：多石地面上的年輕樹列，鋪有原木與修剪枝條，後方是老果園與房屋" loading="lazy" width="1280" height="720">
             <img class="after" src="img/gft-ba-after.jpg" alt="After: the same area as a dense, closed food forest with banana, below the mountain" data-alt-zh="施作後：同一區域已成為茂密鬱閉的食物森林，長著香蕉，後方是山" loading="lazy" width="1280" height="720">
             <span class="divider" aria-hidden="true"></span><span class="knob" aria-hidden="true">⇆</span>
-            <span class="lbl b" aria-hidden="true">2025.09</span><span class="lbl a" aria-hidden="true">2026.09</span>
+            <span class="lbl b" aria-hidden="true">2024.10</span><span class="lbl a" aria-hidden="true">2026.09</span>
             <input type="range" min="0" max="100" value="50" id="ba-gft" aria-label="Before and after comparison, Gengfutian Farm 耕福田前後對照">
           </figure>
-          <p class="media-cap"><span lang="en">Gengfutian, September 2025 and September 2026. Drag the line or use the arrow keys.</span><span lang="zh-Hant">耕福田，2025 年 9 月與 2026 年 9 月。拖曳分隔線或使用方向鍵。</span></p>
+          <p class="media-cap"><span lang="en">Gengfutian, October 2024 and September 2026. Drag the line or use the arrow keys.</span><span lang="zh-Hant">耕福田，2024 年 10 月與 2026 年 9 月。拖曳分隔線或使用方向鍵。</span></p>
         </div>
         <div class="step-text">
           <p class="step-date"><span lang="en">September 2026</span><span lang="zh-Hant">2026 年 9 月</span></p>

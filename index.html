@@ -476,6 +476,32 @@ h2{font-weight:800;letter-spacing:-.03em}
 @media (min-width:980px){.hero-over{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}.hero-over .eyebrow,.hero-cap{grid-column:1/-1}}
 @media (max-width:640px){.hero-full{min-height:88svh}.hero-full::after{background:linear-gradient(to top,rgba(10,18,12,.95) 0%,rgba(10,18,12,.88) 55%,rgba(10,18,12,.4) 80%,rgba(10,18,12,.1) 100%)}}
 @media (forced-colors:active){.hero-full::after{background:Canvas}.hero-bg{display:none}}
+/* method: the introduction under the first screen, in two colours split by the golden section (29 Dec 2026) */
+.method{display:grid;background:#CFDBAA;color:#1D3A26;--ink:#1D3A26;--ink-soft:#1D3A26;--moss:#1D3A26;--paper:#F5F1E6;--focus:#0B3D91}
+.method + .section{border-top:0}
+.method-main,.method-side{padding:clamp(3rem,7vw,5.5rem) var(--gutter-r) clamp(3rem,7vw,5.5rem) var(--gutter)}
+.method-side{background:#2F5527;color:#F5F1E6}
+.method-text{display:grid;gap:1.15rem;max-width:40rem}
+.method-text .eyebrow{margin-bottom:-.25rem}
+.method-text .lede{line-height:1.5;text-wrap:balance}
+.method-idea{font-family:var(--display);font-size:var(--step-2);font-weight:700;line-height:1.28;letter-spacing:-.015em;color:#2F5527;padding-block:.35rem;text-wrap:balance}
+html[lang="zh-Hant"] .method-idea{font-family:var(--font-zh);letter-spacing:.02em;line-height:1.5}
+.method-link{margin-top:.6rem}
+.method-gives h3{font-family:var(--font);font-size:var(--step--1);line-height:1.7;letter-spacing:.1em;text-transform:uppercase;color:#F3DDB0}
+html[lang="zh-Hant"] .method-gives h3{letter-spacing:.16em}
+.method-gives ul{list-style:none;margin:1.1rem 0 0;padding:0;display:grid}
+.method-gives li{display:grid;gap:.1rem;padding:.85rem 0;border-top:1px solid rgba(245,241,230,.28)}
+.method-gives b{font-family:var(--display);font-size:var(--step-2);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--g)}
+html[lang="zh-Hant"] .method-gives b{font-family:var(--font-zh);letter-spacing:.02em;line-height:1.35}
+.method-gives li:nth-child(1){--g:#F3C766}.method-gives li:nth-child(2){--g:#E4CD6C}.method-gives li:nth-child(3){--g:#D3D174}.method-gives li:nth-child(4){--g:#C1D37E}.method-gives li:nth-child(5){--g:#AED48A}.method-gives li:nth-child(6){--g:#9BD397}
+.method-gives li>span{line-height:1.5}
+@media (min-width:640px) and (max-width:999px){.method-gives ul{grid-template-columns:1fr 1fr;column-gap:2rem}}
+@media (min-width:1000px){
+  .method{grid-template-columns:61.8% 38.2%}
+  .method-main{padding-left:max(var(--gutter),calc((100vw - 74rem)/2 + var(--gutter)));padding-right:clamp(2rem,4vw,4rem)}
+  .method-side{padding-left:clamp(2rem,3.2vw,3.25rem);padding-right:max(var(--gutter-r),calc((100vw - 74rem)/2 + var(--gutter-r)))}
+}
+@media (forced-colors:active){.method-side{border-left:1px solid CanvasText}}
 /* bands */
 .band + .section,.section + .band,.band .section,.sunband,.sunband + .section,.blog{border-top:0!important}
 .story.band{--ink:#F5F1E6;--ink-soft:#C9D1C0;--moss:#E3B45A;--line:rgba(245,241,230,.22);--paper:var(--band)}
@@ -713,11 +739,39 @@ document.addEventListener('click',function(e){
       
     </h1>
     <div class="hero-side">
-      <p class="lede"><span lang="en">Studio Syntropy integrates natural ecosystem processes into farms and designed landscapes. We plan with succession, strata and soil life, so that land builds its own fertility over time.</span></p>
+      <p class="lede"><span lang="en">Studio Syntropy integrates natural ecosystem processes into farms and designed landscapes. We plan with time, light and soil life, so that land builds its own fertility.</span></p>
       <p class="hero-links"><a class="btn" href="#services"><span lang="en">Our services</span></a> <a class="btn ghost" href="field-days/index.html"><span lang="en">Join a field day</span></a> <a class="btn ghost" href="#contact"><span lang="en">Contact</span></a></p>
       <p class="hero-latest"><b>Latest</b> <a href="blog/validating-syntropic-agroforestry/index.html" lang="en" class="keep">Validating Syntropic Agroforestry: A Closer Look at Soil and Plant Health <span aria-hidden="true">→</span></a></p>
     </div>
     <p class="hero-cap"><span lang="en">Photo: chili peppers planted along a tree line, Gengfutian Farm, Hualien, October 2026.</span></p>
+  </div>
+</section>
+
+<!-- METHOD: introduction for readers new to syntropic agroforestry (29 Dec 2026) -->
+<section class="method" id="method" aria-labelledby="method-title">
+  <div class="method-main">
+    <div class="method-text">
+      <p class="eyebrow"><span lang="en">The method</span></p>
+      <h2 id="method-title"><span lang="en">What is syntropic agroforestry?</span></h2>
+      <p class="lede"><span lang="en">A way of growing food and restoring land, modelled on how a forest grows.</span></p>
+      <p class="method-idea"><span lang="en">In a forest, every living being has a function. Syntropic agroforestry asks what ours could be.</span></p>
+      <p><span lang="en">We plant trees, food crops and soil-building plants together, each where it finds the light it needs. Pruning plays the part of the storm or the falling tree that opens a forest: light and air come in, nutrients are released, and new growth begins, above the ground and in the soil.</span></p>
+      <p><span lang="en">Farming then becomes a way of taking part in nature: land can grow richer because we are there, and we learn to see ourselves as part of the whole.</span></p>
+      <p class="method-link"><a class="btn" href="#story"><span lang="en">See one farm over two years</span></a></p>
+    </div>
+  </div>
+  <div class="method-side">
+    <div class="method-gives">
+      <h3><span lang="en">What it can open up</span></h3>
+      <ul>
+        <li><b><span lang="en">Climate</span></b> <span><span lang="en">Shade to work in, cooler air, and carbon held in wood and soil.</span></span></li>
+        <li><b><span lang="en">Water</span></b> <span><span lang="en">Covered ground takes in rain and loses less to evaporation.</span></span></li>
+        <li><b><span lang="en">Soil</span></b> <span><span lang="en">Topsoil, structure and soil life can rebuild.</span></span></li>
+        <li><b><span lang="en">Biodiversity</span></b> <span><span lang="en">Room for birds, insects, fungi and microbes.</span></span></li>
+        <li><b><span lang="en">Food</span></b> <span><span lang="en">Varied, fresh harvests that can carry a farm through a difficult year.</span></span></li>
+        <li><b><span lang="en">Cooperation</span></b> <span><span lang="en">New chances for small farms, cooperatives and shared work.</span></span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -830,10 +884,10 @@ document.addEventListener('click',function(e){
             <img class="before" src="img/gft-ba-before.jpg" alt="Before: young tree lines with logs and pruned branches on stony ground, the old orchard and houses behind" loading="lazy" width="1280" height="720">
             <img class="after" src="img/gft-ba-after.jpg" alt="After: the same area as a dense, closed food forest with banana, below the mountain" loading="lazy" width="1280" height="720">
             <span class="divider" aria-hidden="true"></span><span class="knob" aria-hidden="true">⇆</span>
-            <span class="lbl b" aria-hidden="true">2025.09</span><span class="lbl a" aria-hidden="true">2026.09</span>
+            <span class="lbl b" aria-hidden="true">2024.10</span><span class="lbl a" aria-hidden="true">2026.09</span>
             <input type="range" min="0" max="100" value="50" id="ba-gft" aria-label="Before and after comparison, Gengfutian Farm 耕福田前後對照">
           </figure>
-          <p class="media-cap"><span lang="en">Gengfutian, September 2025 and September 2026. Drag the line or use the arrow keys.</span></p>
+          <p class="media-cap"><span lang="en">Gengfutian, October 2024 and September 2026. Drag the line or use the arrow keys.</span></p>
         </div>
         <div class="step-text">
           <p class="step-date"><span lang="en">September 2026</span></p>
@@ -881,7 +935,7 @@ document.addEventListener('click',function(e){
           <dl class="facts">
             <dt><span lang="en">Place</span></dt><dd><span lang="en">Ji'an, Hualien</span></dd>
             <dt><span lang="en">Area</span></dt><dd>2,000 m²</dd>
-            <dt><span lang="en">Period</span></dt><dd><span lang="en">2026</span></dd>
+            <dt><span lang="en">Period</span></dt><dd><span lang="en">2026, plot established and growing</span></dd>
             <dt><span lang="en">Role</span></dt><dd><span lang="en">Design, courses, consultancy</span></dd>
           </dl>
         </div>

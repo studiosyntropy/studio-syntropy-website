@@ -476,6 +476,32 @@ h2{font-weight:800;letter-spacing:-.03em}
 @media (min-width:980px){.hero-over{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}.hero-over .eyebrow,.hero-cap{grid-column:1/-1}}
 @media (max-width:640px){.hero-full{min-height:88svh}.hero-full::after{background:linear-gradient(to top,rgba(10,18,12,.95) 0%,rgba(10,18,12,.88) 55%,rgba(10,18,12,.4) 80%,rgba(10,18,12,.1) 100%)}}
 @media (forced-colors:active){.hero-full::after{background:Canvas}.hero-bg{display:none}}
+/* method: the introduction under the first screen, in two colours split by the golden section (29 Dec 2026) */
+.method{display:grid;background:#CFDBAA;color:#1D3A26;--ink:#1D3A26;--ink-soft:#1D3A26;--moss:#1D3A26;--paper:#F5F1E6;--focus:#0B3D91}
+.method + .section{border-top:0}
+.method-main,.method-side{padding:clamp(3rem,7vw,5.5rem) var(--gutter-r) clamp(3rem,7vw,5.5rem) var(--gutter)}
+.method-side{background:#2F5527;color:#F5F1E6}
+.method-text{display:grid;gap:1.15rem;max-width:40rem}
+.method-text .eyebrow{margin-bottom:-.25rem}
+.method-text .lede{line-height:1.5;text-wrap:balance}
+.method-idea{font-family:var(--display);font-size:var(--step-2);font-weight:700;line-height:1.28;letter-spacing:-.015em;color:#2F5527;padding-block:.35rem;text-wrap:balance}
+html[lang="zh-Hant"] .method-idea{font-family:var(--font-zh);letter-spacing:.02em;line-height:1.5}
+.method-link{margin-top:.6rem}
+.method-gives h3{font-family:var(--font);font-size:var(--step--1);line-height:1.7;letter-spacing:.1em;text-transform:uppercase;color:#F3DDB0}
+html[lang="zh-Hant"] .method-gives h3{letter-spacing:.16em}
+.method-gives ul{list-style:none;margin:1.1rem 0 0;padding:0;display:grid}
+.method-gives li{display:grid;gap:.1rem;padding:.85rem 0;border-top:1px solid rgba(245,241,230,.28)}
+.method-gives b{font-family:var(--display);font-size:var(--step-2);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--g)}
+html[lang="zh-Hant"] .method-gives b{font-family:var(--font-zh);letter-spacing:.02em;line-height:1.35}
+.method-gives li:nth-child(1){--g:#F3C766}.method-gives li:nth-child(2){--g:#E4CD6C}.method-gives li:nth-child(3){--g:#D3D174}.method-gives li:nth-child(4){--g:#C1D37E}.method-gives li:nth-child(5){--g:#AED48A}.method-gives li:nth-child(6){--g:#9BD397}
+.method-gives li>span{line-height:1.5}
+@media (min-width:640px) and (max-width:999px){.method-gives ul{grid-template-columns:1fr 1fr;column-gap:2rem}}
+@media (min-width:1000px){
+  .method{grid-template-columns:61.8% 38.2%}
+  .method-main{padding-left:max(var(--gutter),calc((100vw - 74rem)/2 + var(--gutter)));padding-right:clamp(2rem,4vw,4rem)}
+  .method-side{padding-left:clamp(2rem,3.2vw,3.25rem);padding-right:max(var(--gutter-r),calc((100vw - 74rem)/2 + var(--gutter-r)))}
+}
+@media (forced-colors:active){.method-side{border-left:1px solid CanvasText}}
 /* bands */
 .band + .section,.section + .band,.band .section,.sunband,.sunband + .section,.blog{border-top:0!important}
 .story.band{--ink:#F5F1E6;--ink-soft:#C9D1C0;--moss:#E3B45A;--line:rgba(245,241,230,.22);--paper:var(--band)}
