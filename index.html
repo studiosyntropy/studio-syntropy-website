@@ -482,10 +482,9 @@ h2{font-weight:800;letter-spacing:-.03em}
 .method .wrap{padding-block:clamp(2.75rem,6vw,4.75rem) clamp(4rem,8vw,6.5rem)}
 .method-text{display:grid;gap:1.15rem;max-width:45.7rem}
 .method-text p{max-width:42rem}
-.method-text h2,.method-text .lede,.method-close{color:#F5F1E6}
+.method-text h2,.method-text .lede{color:#F5F1E6}
 .method-text .lede{font-size:var(--step-2);line-height:1.4;text-wrap:balance}
-.method-close{font-size:var(--step-1);line-height:1.5;text-wrap:balance}
-html[lang="zh-Hant"] .method-text .lede,html[lang="zh-Hant"] .method-close{line-height:1.65}
+html[lang="zh-Hant"] .method-text .lede{line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
 .method .btn{margin-top:.6rem;background:transparent;color:#F5F1E6;border-color:#F5F1E6}
 /* bands */
 .band + .section,.section + .band,.band .section,.sunband,.sunband + .section,.blog{border-top:0!important}
@@ -737,9 +736,9 @@ document.addEventListener('click',function(e){
   <div class="wrap">
     <div class="method-text">
       <h2 id="method-title"><span lang="en">What is syntropic agroforestry?</span></h2>
-      <p class="lede"><span lang="en">A way of growing food and restoring land, modelled on how a forest grows.</span></p>
-      <p><span lang="en">Trees, food crops and soil-building plants share the same ground, each placed where it gets the light it needs. In a forest, a falling tree opens the canopy. Here, that task is ours: pruning lets in light and air, sets off new growth and feeds the life in the soil.</span></p>
-      <p class="method-close"><span lang="en">We take part in nature again, as caretakers of the land that feeds us.</span></p>
+      <p class="lede"><span lang="en">A method of cultivating land that imitates and accelerates natural succession, the process by which a forest builds itself.</span></p>
+      <p><span lang="en">Species of different life spans are planted together by their need for light, far more densely than they will finally stand. Management then gives each its space in time: well-timed pruning and removal take the place of natural disturbance, renew growth and build living soil.</span></p>
+      <p><span lang="en">Developed by Ernst Götsch, the method sees land as one intelligent organism, built on cooperation, in which every living being has a function, people included. Each intervention aims to leave it richer, while it yields food, medicine and timber.</span></p>
       <p class="method-link"><a class="btn ghost" href="#story"><span lang="en">See one farm over two years</span></a></p>
     </div>
   </div>
@@ -854,10 +853,10 @@ document.addEventListener('click',function(e){
             <img class="before" src="img/gft-ba-before.jpg" alt="Before: young tree lines with logs and pruned branches on stony ground, the old orchard and houses behind" loading="lazy" width="1280" height="720">
             <img class="after" src="img/gft-ba-after.jpg" alt="After: the same area as a dense, closed food forest with banana, below the mountain" loading="lazy" width="1280" height="720">
             <span class="divider" aria-hidden="true"></span><span class="knob" aria-hidden="true">⇆</span>
-            <span class="lbl b" aria-hidden="true">2024.10</span><span class="lbl a" aria-hidden="true">2026.09</span>
+            <span class="lbl b" aria-hidden="true">2024.11</span><span class="lbl a" aria-hidden="true">2026.09</span>
             <input type="range" min="0" max="100" value="50" id="ba-gft" aria-label="Before and after comparison, Gengfutian Farm 耕福田前後對照">
           </figure>
-          <p class="media-cap"><span lang="en">Gengfutian, October 2024 and September 2026. Drag the line or use the arrow keys.</span></p>
+          <p class="media-cap"><span lang="en">Gengfutian, November 2024 and September 2026. Drag the line or use the arrow keys.</span></p>
         </div>
         <div class="step-text">
           <p class="step-date"><span lang="en">September 2026</span></p>
