@@ -229,7 +229,7 @@ html[lang="zh-Hant"] .hero h1{line-height:1.35}
 .mp-role b{color:var(--ink-soft);margin-right:.4em}
 .mp .tag{justify-self:start;font-size:.8125rem;padding:.05rem .55rem}
 
-/* services: always on paper with dark type, in dark mode too, between the dark introduction and the sun band (29 Dec 2026) */
+/* onpaper: on paper with dark type in both themes; used by Projects, so the page goes dark, sun, dark, paper (29 Dec 2026) */
 .onpaper{--paper:#F5F1E6;--paper-2:#EAE3D1;--ink:#1D3A26;--ink-soft:#3F5444;--moss:#3E6A2E;--leaf:#86A646;--sun:#B8B24A;--sunlight:#D7A23E;--line:#CFC5AC;--focus:#0B5CAD;color-scheme:light;background:var(--paper);color:var(--ink)}
 @media (prefers-contrast:more){.onpaper{--ink-soft:#1D3A26;--line:#8C8270}}
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -512,6 +512,7 @@ html[lang="zh-Hant"] .step-text h3{line-height:1.3;letter-spacing:.02em}
 .sunband .leafed{counter-increment:ap;border-top:2px solid #1D3A26;padding-top:1rem}
 .sunband .leafed::before{content:counter(ap,decimal-leading-zero);content:counter(ap,decimal-leading-zero) / "";font-family:var(--display);font-weight:800;font-size:clamp(3rem,2.2rem + 3.2vw,5.2rem);line-height:.9;letter-spacing:-.04em}
 .sunband .leafed h3{font-size:clamp(1.3rem,1.05rem + .65vw,1.6rem);font-weight:800;letter-spacing:-.02em}
+html[lang="zh-Hant"] .sunband .leafed p{text-wrap:balance}
 .sunband .sec-head .lede{margin-top:.35rem;font-size:var(--step-2);line-height:1.3;color:#1D3A26;text-wrap:balance}
 @media (min-width:861px){.sunband .three{grid-template-rows:auto auto 1fr;row-gap:0}.sunband .leafed{grid-row:span 3;grid-template-rows:subgrid}.sunband .leafed h3{margin:.6rem 0}}
 /* projects: oversized numbers */

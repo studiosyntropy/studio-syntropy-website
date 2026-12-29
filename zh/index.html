@@ -229,7 +229,7 @@ html[lang="zh-Hant"] .hero h1{line-height:1.35}
 .mp-role b{color:var(--ink-soft);margin-right:.4em}
 .mp .tag{justify-self:start;font-size:.8125rem;padding:.05rem .55rem}
 
-/* services: always on paper with dark type, in dark mode too, between the dark introduction and the sun band (29 Dec 2026) */
+/* onpaper: on paper with dark type in both themes; used by Projects, so the page goes dark, sun, dark, paper (29 Dec 2026) */
 .onpaper{--paper:#F5F1E6;--paper-2:#EAE3D1;--ink:#1D3A26;--ink-soft:#3F5444;--moss:#3E6A2E;--leaf:#86A646;--sun:#B8B24A;--sunlight:#D7A23E;--line:#CFC5AC;--focus:#0B5CAD;color-scheme:light;background:var(--paper);color:var(--ink)}
 @media (prefers-contrast:more){.onpaper{--ink-soft:#1D3A26;--line:#8C8270}}
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -512,6 +512,7 @@ html[lang="zh-Hant"] .step-text h3{line-height:1.3;letter-spacing:.02em}
 .sunband .leafed{counter-increment:ap;border-top:2px solid #1D3A26;padding-top:1rem}
 .sunband .leafed::before{content:counter(ap,decimal-leading-zero);content:counter(ap,decimal-leading-zero) / "";font-family:var(--display);font-weight:800;font-size:clamp(3rem,2.2rem + 3.2vw,5.2rem);line-height:.9;letter-spacing:-.04em}
 .sunband .leafed h3{font-size:clamp(1.3rem,1.05rem + .65vw,1.6rem);font-weight:800;letter-spacing:-.02em}
+html[lang="zh-Hant"] .sunband .leafed p{text-wrap:balance}
 .sunband .sec-head .lede{margin-top:.35rem;font-size:var(--step-2);line-height:1.3;color:#1D3A26;text-wrap:balance}
 @media (min-width:861px){.sunband .three{grid-template-rows:auto auto 1fr;row-gap:0}.sunband .leafed{grid-row:span 3;grid-template-rows:subgrid}.sunband .leafed h3{margin:.6rem 0}}
 /* projects: oversized numbers */
@@ -749,10 +750,10 @@ document.addEventListener('click',function(e){
   <div class="wrap">
     <div class="method-text">
       <h2 id="method-title"><span lang="zh-Hant">什麼是趨合農業？</span></h2>
-      <p class="lede"><span lang="zh-Hant">一種耕作土地的方法，模仿並加速自然演替，也就是森林自我建構的過程。</span></p>
+      <p class="lede"><span lang="zh-Hant">森林由一代又一代的植物自我建構，每一代都為下一代預備土地。趨合農業模仿並加速這個自然演替的過程。</span></p>
       <div class="method-more">
-        <p><span lang="zh-Hant">不同壽命的物種依光照需求種在一起，而且種得遠比最終保留下來的更密。隨後的管理讓它們隨著時間各得其所：適時的修剪與移除代替自然擾動，促發新的生長，並養成有生命的土壤。</span></p>
-        <p><span lang="zh-Hant">這個方法由恩斯特・葛奇（Ernst Götsch）發展而成，將土地視為一個具有智慧、以合作為基礎的生命體，其中每個生命都有其功能，人也包括在內。每一次介入都以讓土地更加豐饒為目標，同時也產出食物、藥材與木材。</span></p>
+        <p><span lang="zh-Hant">短壽與長壽的物種並肩生長，數量遠多於最終留下的，各自享有一份光照。細心的管理接著讓它們隨著時間各得其所。適時的修剪如同自然擾動，讓光線重新照入、促發新的生長，並有助於養成有生命力的肥沃土壤。</span></p>
+        <p><span lang="zh-Hant">這個方法由恩斯特・葛奇（Ernst Götsch）發展而成，將土地視為一個具有智慧、由合作維繫的生命體；從土壤中的微生物，到照料土地的人類雙手，每個生命都有其功能。每一次介入都以讓土地更加豐饒為目標，同時也能產出食物、藥材、木材、纖維與燃料。</span></p>
       </div>
       <p class="method-link"><a class="btn ghost" href="#story"><span lang="zh-Hant">看一座農場兩年間的變化</span></a></p>
     </div>
@@ -772,7 +773,7 @@ document.addEventListener('click',function(e){
     <div class="three">
       <div class="leafed">
         <h3><span lang="zh-Hant">設計與施作</span></h3>
-        <p><span lang="zh-Hant">為大小規模的農場與機構，以及公園與屋頂，規劃依趨合農業原則設計與管理的系統；與您一同規劃並種植，在高密度系統中優先採用台灣原生植物。</span></p>
+        <p><span lang="zh-Hant">為大小規模的農場、機構、公園與屋頂，提供依趨合農業原則設計與管理的系統；與您一同規劃並種植。</span></p>
       </div>
       <div class="leafed">
         <h3><span lang="zh-Hant">顧問諮詢</span></h3>
@@ -780,7 +781,7 @@ document.addEventListener('click',function(e){
       </div>
       <div class="leafed">
         <h3><span lang="zh-Hant">課程與工作坊</span></h3>
-        <p><span lang="zh-Hant">從兩小時的入門活動、為期數日的課程，到長期培訓，皆包含實際種植。可獨立開設，或與慈濟大學USR教學研究中心合作舉辦。</span></p>
+        <p><span lang="zh-Hant">理論與實作兼具，從入門講座到長期培訓。可獨立開設，或與慈濟大學USR教學研究中心合作舉辦。</span></p>
       </div>
     </div>
   </div>
@@ -863,7 +864,7 @@ document.addEventListener('click',function(e){
 </section>
 
 <!-- PROJECTS -->
-<section class="section" id="projects" aria-labelledby="projects-title">
+<section class="section onpaper" id="projects" aria-labelledby="projects-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow"><span lang="zh-Hant">精選案例</span></p>

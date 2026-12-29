@@ -50,7 +50,8 @@ Rules: every photo appears only once on the home page; before/after pairs are al
 - `build/build.py` turns these into the published pages: `index.html` (English), `zh/index.html` (Chinese), the Research and Courses & talks pages (`research/`, `teaching/`, each also under `zh/`), `blog/index.html` and one page per post under `blog/`, plus `sitemap.xml` and `robots.txt`.
 - In `src/index.html`, sections wrapped in `<!--PAGE:name--> … <!--/PAGE-->` become their own page instead of appearing on the home page.
 - Introduction (`#method`, "What is syntropic agroforestry?"): one short text between the first screen and Services, in the same two columns as the first screen; the dark of the photo runs on behind it. The first screen carries no photo caption, only a fine line (29 Dec 2026).
-- Services stays on paper with dark type in dark mode too (class `onpaper`), so the page goes dark, paper, sun, dark (29 Dec 2026).
+- Services (`#services`) stands on the sun band, numbered 01–03, with "A living perspective on spatial design" as the line below its heading; the former Approach section is out, the introduction covers it (29 Dec 2026).
+- Projects stays on paper in dark mode too (class `onpaper`), so the page goes dark, sun, dark, paper (29 Dec 2026).
 - About (`#about`): photo, short text and three figures; no CV list, the CV is sent on request (29 Dec 2026).
 - Projects (`#projects`): each card has `.proj-head` (number, tag, title), `.proj-media` (photos) and `.proj-text` (text and facts). Wide screens show the photos beside the head and text; on phones and tablets (900 px wide and less) a card reads head → photos → text, and three short lines separate the cards (21 Dec 2026).
 - New blog post: put the Word or Google Doc in "02_Post materials" and ask Claude to publish it.

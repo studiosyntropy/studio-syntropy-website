@@ -229,7 +229,7 @@ html[lang="zh-Hant"] .hero h1{line-height:1.35}
 .mp-role b{color:var(--ink-soft);margin-right:.4em}
 .mp .tag{justify-self:start;font-size:.8125rem;padding:.05rem .55rem}
 
-/* services: always on paper with dark type, in dark mode too, between the dark introduction and the sun band (29 Dec 2026) */
+/* onpaper: on paper with dark type in both themes; used by Projects, so the page goes dark, sun, dark, paper (29 Dec 2026) */
 .onpaper{--paper:#F5F1E6;--paper-2:#EAE3D1;--ink:#1D3A26;--ink-soft:#3F5444;--moss:#3E6A2E;--leaf:#86A646;--sun:#B8B24A;--sunlight:#D7A23E;--line:#CFC5AC;--focus:#0B5CAD;color-scheme:light;background:var(--paper);color:var(--ink)}
 @media (prefers-contrast:more){.onpaper{--ink-soft:#1D3A26;--line:#8C8270}}
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -512,6 +512,7 @@ html[lang="zh-Hant"] .step-text h3{line-height:1.3;letter-spacing:.02em}
 .sunband .leafed{counter-increment:ap;border-top:2px solid #1D3A26;padding-top:1rem}
 .sunband .leafed::before{content:counter(ap,decimal-leading-zero);content:counter(ap,decimal-leading-zero) / "";font-family:var(--display);font-weight:800;font-size:clamp(3rem,2.2rem + 3.2vw,5.2rem);line-height:.9;letter-spacing:-.04em}
 .sunband .leafed h3{font-size:clamp(1.3rem,1.05rem + .65vw,1.6rem);font-weight:800;letter-spacing:-.02em}
+html[lang="zh-Hant"] .sunband .leafed p{text-wrap:balance}
 .sunband .sec-head .lede{margin-top:.35rem;font-size:var(--step-2);line-height:1.3;color:#1D3A26;text-wrap:balance}
 @media (min-width:861px){.sunband .three{grid-template-rows:auto auto 1fr;row-gap:0}.sunband .leafed{grid-row:span 3;grid-template-rows:subgrid}.sunband .leafed h3{margin:.6rem 0}}
 /* projects: oversized numbers */
@@ -749,10 +750,10 @@ document.addEventListener('click',function(e){
   <div class="wrap">
     <div class="method-text">
       <h2 id="method-title"><span lang="en">What is syntropic agroforestry?</span></h2>
-      <p class="lede"><span lang="en">A forest builds itself in generations, each preparing the ground for the next. Syntropic agroforestry imitates this natural succession and quickens its pace.</span></p>
+      <p class="lede"><span lang="en">A forest builds itself in generations, each preparing the ground for the next. Syntropic agroforestry imitates and accelerates this natural succession.</span></p>
       <div class="method-more">
-        <p><span lang="en">Short-lived and long-lived species grow side by side, in far greater numbers than will remain, each with its share of the light. Careful management then gives each its space in time. Like a natural disturbance, well-timed pruning lets the light back in, renews growth and builds a living soil that holds water.</span></p>
-        <p><span lang="en">Ernst Götsch, who developed the method, sees land as one intelligent organism, held together by cooperation, where every living being has its function, from the microbes in the soil to the human hand that tends it. Each intervention aims to leave the land richer, while it can yield food, medicine, timber, fibre and fuel.</span></p>
+        <p><span lang="en">Short-lived and long-lived species grow side by side, in far greater numbers than will remain, each with its share of the light. Careful management then gives each its space in time. Like a natural disturbance, well-timed pruning lets the light back in, renews growth and helps build a living, fertile soil.</span></p>
+        <p><span lang="en">Developed by Ernst Götsch, the method views land as one intelligent organism, held together by cooperation, in which every living being has its function, from the microbes in the soil to the human hand that tends it. Each intervention aims to leave the land richer, while it can yield food, medicine, timber, fibre and fuel.</span></p>
       </div>
       <p class="method-link"><a class="btn ghost" href="#story"><span lang="en">See one farm over two years</span></a></p>
     </div>
@@ -863,7 +864,7 @@ document.addEventListener('click',function(e){
 </section>
 
 <!-- PROJECTS -->
-<section class="section" id="projects" aria-labelledby="projects-title">
+<section class="section onpaper" id="projects" aria-labelledby="projects-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow"><span lang="en">Selected projects</span></p>
