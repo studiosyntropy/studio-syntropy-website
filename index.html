@@ -511,7 +511,9 @@ html[lang="zh-Hant"] .step-text h3{line-height:1.3;letter-spacing:.02em}
 .sunband .three{counter-reset:ap}
 .sunband .leafed{counter-increment:ap;border-top:2px solid #1D3A26;padding-top:1rem}
 .sunband .leafed::before{content:counter(ap,decimal-leading-zero);content:counter(ap,decimal-leading-zero) / "";font-family:var(--display);font-weight:800;font-size:clamp(3rem,2.2rem + 3.2vw,5.2rem);line-height:.9;letter-spacing:-.04em}
-.sunband .leafed h3{font-size:var(--step-2);font-weight:800;letter-spacing:-.02em}
+.sunband .leafed h3{font-size:clamp(1.3rem,1.05rem + .65vw,1.6rem);font-weight:800;letter-spacing:-.02em}
+.sunband .sec-head .lede{margin-top:.35rem;font-size:var(--step-2);line-height:1.3;color:#1D3A26;text-wrap:balance}
+@media (min-width:861px){.sunband .three{grid-template-rows:auto auto 1fr;row-gap:0}.sunband .leafed{grid-row:span 3;grid-template-rows:subgrid}.sunband .leafed h3{margin:.6rem 0}}
 /* projects: oversized numbers */
 .projects{counter-reset:pj}
 .proj{counter-increment:pj}
@@ -747,62 +749,40 @@ document.addEventListener('click',function(e){
   <div class="wrap">
     <div class="method-text">
       <h2 id="method-title"><span lang="en">What is syntropic agroforestry?</span></h2>
-      <p class="lede"><span lang="en">A method of cultivating land that imitates and accelerates natural succession, the process by which a forest builds itself.</span></p>
+      <p class="lede"><span lang="en">A forest builds itself in generations, each preparing the ground for the next. Syntropic agroforestry imitates this natural succession and quickens its pace.</span></p>
       <div class="method-more">
-        <p><span lang="en">Species of different life spans are planted together by their need for light, far more densely than they will finally stand. Management then gives each its space in time: well-timed pruning and removal take the place of natural disturbance, renew growth and build living soil.</span></p>
-        <p><span lang="en">Developed by Ernst Götsch, the method sees land as one intelligent organism, built on cooperation, in which every living being has a function, people included. Each intervention aims to leave it richer, while it yields food, medicine and timber.</span></p>
+        <p><span lang="en">Short-lived and long-lived species grow side by side, in far greater numbers than will remain, each with its share of the light. Careful management then gives each its space in time. Like a natural disturbance, well-timed pruning lets the light back in, renews growth and builds a living soil that holds water.</span></p>
+        <p><span lang="en">Ernst Götsch, who developed the method, sees land as one intelligent organism, held together by cooperation, where every living being has its function, from the microbes in the soil to the human hand that tends it. Each intervention aims to leave the land richer, while it can yield food, medicine, timber, fibre and fuel.</span></p>
       </div>
       <p class="method-link"><a class="btn ghost" href="#story"><span lang="en">See one farm over two years</span></a></p>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="section onpaper" id="services" aria-labelledby="services-title">
+<!-- SERVICES: on the sun band, numbered 01-03 -->
+<section class="section sunband" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow"><span lang="en">Services</span></p>
-      <h2 id="services-title"><span lang="en">What the studio offers</span></h2>
-    </div>
-    <div class="services three-up">
-      <div class="svc">
-        <h3><span lang="en">Design and implementation</span></h3>
-        <p class="muted"><span lang="en">Systems for farms and institutions, large and small, and for parks and rooftops, designed and managed with syntropic agroforestry principles; planned and planted with you, with priority on native Taiwanese species in high-density systems.</span></p>
+      <div>
+        <h2 id="services-title"><span lang="en">What the studio offers</span></h2>
+        <p class="lede"><span lang="en">A living perspective on spatial design</span></p>
       </div>
-      <div class="svc">
-        <h3><span lang="en">Consultancy</span></h3>
-        <p class="muted"><span lang="en">Site visits, professional reviews of your own designs, pruning plans and planting calendars, and regular guidance for existing systems.</span></p>
-      </div>
-      <div class="svc">
-        <h3><span lang="en">Courses and workshops</span></h3>
-        <p class="muted"><span lang="en">From a two-hour introduction to courses of several days and long-term programmes, always with hands-on planting. Offered independently or in collaboration with the Tzu Chi University USR Center.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- APPROACH -->
-<section class="section sunband" id="approach" aria-labelledby="approach-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow"><span lang="en">Approach</span></p>
-      <h2 id="approach-title"><span lang="en">A living perspective on spatial design</span></h2>
     </div>
     <div class="three">
-      <div class="leafed" style="--c:var(--sun)">
-        <h3><span lang="en">Soil food web as infrastructure</span></h3>
-        <p class="muted"><span lang="en">Lasting growth above ground starts beneath the surface. Healthy micro-ecosystems give resilience and natural water retention.</span></p>
+      <div class="leafed">
+        <h3><span lang="en">Design and implementation</span></h3>
+        <p><span lang="en">Systems for farms, institutions, parks and rooftops, large and small, designed and managed with syntropic agroforestry principles; planned and planted with you.</span></p>
       </div>
-      <div class="leafed" style="--c:var(--leaf)">
-        <h3><span lang="en">Succession in time</span></h3>
-        <p class="muted"><span lang="en">Short-lived pioneers prepare the ground for longer-lived species. Each life cycle hands over to the next, and pruning keeps the system young and productive.</span></p>
+      <div class="leafed">
+        <h3><span lang="en">Consultancy</span></h3>
+        <p><span lang="en">Site visits, professional reviews of your own designs, pruning plans and planting calendars, and regular guidance for existing systems.</span></p>
       </div>
-      <div class="leafed" style="--c:var(--moss)">
-        <h3><span lang="en">Strata in space</span></h3>
-        <p class="muted"><span lang="en">Every plant has a place in the light: emergent, high, medium or low. Filling all strata at high density captures the light at every level and steadily builds biomass.</span></p>
+      <div class="leafed">
+        <h3><span lang="en">Courses and workshops</span></h3>
+        <p><span lang="en">Theory and practice, from introductory talks to long-term programmes. Offered independently or in collaboration with the Tzu Chi University USR Center.</span></p>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -1109,7 +1089,6 @@ document.addEventListener('click',function(e){
         <div class="foot-col">
           <h3 id="fc-studio"><span lang="en">Studio</span></h3>
           <ul aria-labelledby="fc-studio">
-            <li><a href="#approach"><span lang="en">Approach</span></a></li>
             <li><a href="#services"><span lang="en">Services</span></a></li>
             <li><a href="#about"><span lang="en">About</span></a></li>
             <li><a href="#contact"><span lang="en">Contact</span></a></li>

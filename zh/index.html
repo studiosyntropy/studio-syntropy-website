@@ -511,7 +511,9 @@ html[lang="zh-Hant"] .step-text h3{line-height:1.3;letter-spacing:.02em}
 .sunband .three{counter-reset:ap}
 .sunband .leafed{counter-increment:ap;border-top:2px solid #1D3A26;padding-top:1rem}
 .sunband .leafed::before{content:counter(ap,decimal-leading-zero);content:counter(ap,decimal-leading-zero) / "";font-family:var(--display);font-weight:800;font-size:clamp(3rem,2.2rem + 3.2vw,5.2rem);line-height:.9;letter-spacing:-.04em}
-.sunband .leafed h3{font-size:var(--step-2);font-weight:800;letter-spacing:-.02em}
+.sunband .leafed h3{font-size:clamp(1.3rem,1.05rem + .65vw,1.6rem);font-weight:800;letter-spacing:-.02em}
+.sunband .sec-head .lede{margin-top:.35rem;font-size:var(--step-2);line-height:1.3;color:#1D3A26;text-wrap:balance}
+@media (min-width:861px){.sunband .three{grid-template-rows:auto auto 1fr;row-gap:0}.sunband .leafed{grid-row:span 3;grid-template-rows:subgrid}.sunband .leafed h3{margin:.6rem 0}}
 /* projects: oversized numbers */
 .projects{counter-reset:pj}
 .proj{counter-increment:pj}
@@ -757,52 +759,30 @@ document.addEventListener('click',function(e){
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="section onpaper" id="services" aria-labelledby="services-title">
+<!-- SERVICES: on the sun band, numbered 01-03 -->
+<section class="section sunband" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow"><span lang="zh-Hant">服務項目</span></p>
-      <h2 id="services-title"><span lang="zh-Hant">工作室提供的服務</span></h2>
-    </div>
-    <div class="services three-up">
-      <div class="svc">
-        <h3><span lang="zh-Hant">設計與施作</span></h3>
-        <p class="muted"><span lang="zh-Hant">為大小規模的農場與機構，以及公園與屋頂，規劃依趨合農業原則設計與管理的系統；與您一同規劃並種植，在高密度系統中優先採用台灣原生植物。</span></p>
+      <div>
+        <h2 id="services-title"><span lang="zh-Hant">工作室提供的服務</span></h2>
+        <p class="lede"><span lang="zh-Hant">以生命視角進行空間設計</span></p>
       </div>
-      <div class="svc">
-        <h3><span lang="zh-Hant">顧問諮詢</span></h3>
-        <p class="muted"><span lang="zh-Hant">現場勘查、為您自行規劃的設計提供專業審閱、修剪計畫與種植曆，以及既有系統的定期輔導。</span></p>
-      </div>
-      <div class="svc">
-        <h3><span lang="zh-Hant">課程與工作坊</span></h3>
-        <p class="muted"><span lang="zh-Hant">從兩小時的入門活動、為期數日的課程，到長期培訓，皆包含實際種植。可獨立開設，或與慈濟大學USR教學研究中心合作舉辦。</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- APPROACH -->
-<section class="section sunband" id="approach" aria-labelledby="approach-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow"><span lang="zh-Hant">理念</span></p>
-      <h2 id="approach-title"><span lang="zh-Hant">以生命視角進行空間設計</span></h2>
     </div>
     <div class="three">
-      <div class="leafed" style="--c:var(--sun)">
-        <h3><span lang="zh-Hant">土壤食物網即基礎建設</span></h3>
-        <p class="muted"><span lang="zh-Hant">地面上的長久生長始於地表之下。健康的微生態系統帶來韌性，並自然保持水分。</span></p>
+      <div class="leafed">
+        <h3><span lang="zh-Hant">設計與施作</span></h3>
+        <p><span lang="zh-Hant">為大小規模的農場與機構，以及公園與屋頂，規劃依趨合農業原則設計與管理的系統；與您一同規劃並種植，在高密度系統中優先採用台灣原生植物。</span></p>
       </div>
-      <div class="leafed" style="--c:var(--leaf)">
-        <h3><span lang="zh-Hant">時間上的演替</span></h3>
-        <p class="muted"><span lang="zh-Hant">短命的先驅植物為長壽的物種預備土地。每個生命週期接續下一個，修剪則讓系統保持年輕與生產力。</span></p>
+      <div class="leafed">
+        <h3><span lang="zh-Hant">顧問諮詢</span></h3>
+        <p><span lang="zh-Hant">現場勘查、為您自行規劃的設計提供專業審閱、修剪計畫與種植曆，以及既有系統的定期輔導。</span></p>
       </div>
-      <div class="leafed" style="--c:var(--moss)">
-        <h3><span lang="zh-Hant">空間上的分層</span></h3>
-        <p class="muted"><span lang="zh-Hant">每株植物在光中都有自己的位置：突出層、高層、中層或低層。高密度地填滿各層，能在每個分層承接陽光，並穩定累積生物量。</span></p>
+      <div class="leafed">
+        <h3><span lang="zh-Hant">課程與工作坊</span></h3>
+        <p><span lang="zh-Hant">從兩小時的入門活動、為期數日的課程，到長期培訓，皆包含實際種植。可獨立開設，或與慈濟大學USR教學研究中心合作舉辦。</span></p>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -1109,7 +1089,6 @@ document.addEventListener('click',function(e){
         <div class="foot-col">
           <h3 id="fc-studio"><span lang="zh-Hant">工作室</span></h3>
           <ul aria-labelledby="fc-studio">
-            <li><a href="#approach"><span lang="zh-Hant">理念</span></a></li>
             <li><a href="#services"><span lang="zh-Hant">服務</span></a></li>
             <li><a href="#about"><span lang="zh-Hant">關於</span></a></li>
             <li><a href="#contact"><span lang="zh-Hant">聯絡</span></a></li>
